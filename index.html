@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f6fb">
+  <meta name="description" content="思政期末个人复习练习册，随机组卷、即时对答案，交卷后查看分数与错题。">
+  <title>上海理工大学思政期末客观题库</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23263b67'/%3E%3Cpath d='M11 13h10c3 0 5 1 6 3v21c-1-2-3-3-6-3H11z' fill='%23fff'/%3E%3Cpath d='M27 16c1-2 3-3 6-3h4v21h-4c-3 0-5 1-6 3z' fill='%23bcdcff'/%3E%3Cpath d='M29 11h5v10l-2.5-1.7L29 21z' fill='%23ffbf94'/%3E%3C/svg%3E">
+  <style>
+:root {
+  color-scheme: light;
+  --page: #f3f6fb;
+  --paper: #ffffff;
+  --ink: #202f48;
+  --muted: #52647b;
+  --label: #445e7d;
+  --line: #d7e1ed;
+  --blue: #255497;
+  --blue-dark: #1e406e;
+  --blue-pale: #edf4ff;
+  --green: #175d49;
+  --green-border: #89bdaa;
+  --green-pale: #eaf6ef;
+  --red: #903840;
+  --red-border: #d7a1a5;
+  --red-pale: #fff0f0;
+  --warm-paper: #fff5e7;
+  --shadow: 0 8px 26px rgba(53, 79, 116, .055);
+  --radius: 1.35rem;
+  --gutter: clamp(.875rem, 3.2vw, 2.25rem);
+  --card-pad: clamp(1.125rem, 3vw, 2.15rem);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-block-size: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 7% 3%, #e8eff9 0, transparent 36rem),
+    var(--page);
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button, summary, label { -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; }
+a { color: var(--blue); text-underline-offset: .17em; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #2e62ad;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+#app:focus { outline: none; }
+button:disabled, [aria-disabled="true"] { cursor: default; }
+[hidden] { display: none !important; }
+::selection { background: #ccddf9; color: #152c4d; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; top: .5rem; left: .75rem; z-index: 10; padding: .55rem 1rem;
+  border-radius: .5rem; background: white; transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
+.shell {
+  width: calc(100% - 2 * var(--gutter)); max-width: 68rem;
+  margin-inline: auto; min-width: 0;
+}
+.site-header {
+  background: rgba(250, 252, 255, .94); border-bottom: 1px solid #dce5ef;
+  padding-top: env(safe-area-inset-top);
+}
+.header-inner { min-height: 4.55rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; min-width: 0; color: #233957; }
+.brand-mark { display: block; flex: 0 0 auto; width: 2.45rem; height: 2.45rem; }
+.brand-copy { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem .85rem; }
+.brand-name { font-size: 1.33rem; font-weight: 760; letter-spacing: .04em; line-height: 1.2; }
+.brand-description { font-size: .9rem; font-weight: 550; color: var(--muted); }
+.edition-label, .footer-inner { color: var(--muted); font-size: .83rem; }
+.edition-label { display: inline-flex; align-items: center; flex-shrink: 0; column-gap: .45rem; font-weight: 550; }
+.edition-icon { display: inline-block; width: .56rem; height: .87rem; background: #5c77a3; clip-path: polygon(0 0,100% 0,100% 100%,50% 74%,0 100%); }
+.main-shell { flex: 1 0 auto; padding-block: clamp(1.15rem, 4.35vw, 3.4rem) clamp(2rem, 6vw, 4.5rem); }
+.site-footer { margin-top: auto; padding-bottom: max(.45rem, env(safe-area-inset-bottom)); }
+.footer-inner { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.footer-inner span[aria-hidden] { padding-inline: .22rem; color: #8c9db3; }
+
+h1, h2, h3, p, ul, ol, dl { margin-top: 0; }
+h1, h2, h3 { color: var(--ink); overflow-wrap: anywhere; }
+h1 { margin-bottom: .73rem; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.28; letter-spacing: -.025em; }
+h2 { margin-bottom: .7rem; font-size: clamp(1.19rem, 2.25vw, 1.55rem); line-height: 1.4; }
+h3 { margin-bottom: .48rem; font-size: 1.05rem; line-height: 1.55; }
+p { margin-bottom: .75rem; }
+li + li { margin-top: .34rem; }
+p, li, dd, label, button, summary { overflow-wrap: anywhere; }
+section > :last-child, .card > :last-child, .review-item > :last-child { margin-bottom: 0; }
+.muted, .intro, .small-note, .option-hint { color: var(--muted); }
+.small-note, .option-hint { font-size: .875rem; }
+.eyebrow {
+  margin: 0 0 .7rem; font-size: .875rem; line-height: 1.4;
+  font-weight: 700; letter-spacing: .06em; color: var(--label);
+}
+.section-title { margin-top: 0; }
+.intro { max-width: 50ch; line-height: 1.8; }
+.card {
+  min-width: 0; padding: var(--card-pad); border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow);
+}
+.home-layout, .quiz-layout { display: grid; gap: clamp(.85rem, 2.1vw, 1.45rem); align-items: start; }
+.quiz-main, .quiz-side { display: grid; align-content: start; gap: 1rem; min-width: 0; }
+.main-shell > .card + .card, .main-shell > .card + .home-layout,
+.main-shell > .card + .quiz-layout, .main-shell > .quiz-layout + .card,
+.main-shell > .home-layout + .card { margin-top: 1.15rem; }
+.hero-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(1.5rem, 4.2vw, 3.2rem);
+  border-color: #334e78; color: white;
+  background: linear-gradient(112deg, #203555 8%, #2b4772 60%, #365985);
+  box-shadow: 0 12px 34px rgba(28, 52, 87, .13);
+}
+/* A quiet paper-and-bookmark motif, drawn here so it stays sharp and offline. */
+.hero-card::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 0 auto auto; width: min(32%, 12rem); aspect-ratio: 1/1;
+  opacity: .8; background-position: top right; background-repeat: no-repeat; background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' fill='none'%3E%3Cg transform='rotate(19 150 90)'%3E%3Crect x='91' y='-38' width='123' height='163' rx='8' stroke='%23b5cbe0' stroke-opacity='.31'/%3E%3Crect x='78' y='-25' width='123' height='163' rx='8' fill='%2338537b' stroke='%23b5cbe0' stroke-opacity='.46'/%3E%3Cpath d='M88-23v159M104 14h60M104 25h44M104 79h76M104 90h67M104 101h49' stroke='%23c9d8e8' stroke-opacity='.31' stroke-linecap='round'/%3E%3Cpath d='M167-24h12v48l-6-4-6 4z' fill='%23ebba9d' fill-opacity='.78'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-card h1, .hero-card h2, .hero-card h3, .hero-card strong { color: #fff; }
+.hero-card h1, .hero-card h2 { text-wrap: balance; }
+.hero-card h1 { max-width: 15em; padding-inline-end: min(10%, 3rem); }
+.hero-card .eyebrow { color: #bbd7ff; }
+.hero-card .intro, .hero-card .muted, .hero-card .small-note { color: #e1ebf8; }
+.hero-card .intro { max-width: 37em; }
+.resume-note { margin: 1rem 0 0; color: #d0e1f5; font-size: .9rem; font-weight: 550; }
+.hero-card .pill { background: #dbeaff; border-color: transparent; color: #234871; }
+.hero-card a:not(.btn) { color: white; }
+.side-card { min-width: 0; }
+.feature-list { margin-bottom: 0; padding: 0; list-style: none; }
+.feature-list > * { margin: 0; padding: .68rem 0; }
+.feature-list > * + * { border-top: 1px solid #e4ebf4; }
+.feature-list > :first-child { padding-top: .25rem; }
+.feature-list > :last-child { padding-bottom: 0; }
+.feature-list strong { font-weight: 650; color: var(--ink); }
+.empty { color: var(--muted); }
+.hero-card.empty { color: #e1ebf8; }
+.empty a { font-weight: 650; }
+.loading-panel { max-width: 48rem; margin-inline: auto; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1.25rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .44rem;
+  min-height: 2.8rem; padding: .56rem 1.13rem; border: 1px solid transparent; border-radius: .76rem;
+  font-size: .94rem; line-height: 1.45; font-weight: 650; cursor: pointer; text-align: center; text-decoration: none;
+  transition: background-color .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.btn-secondary, .btn:not(.btn-primary):not(.btn-secondary) { background: #fff; color: #244a77; border-color: #bdcddd; }
+.btn:disabled, .btn[aria-disabled="true"] { background: #edf1f6; color: #58677a; border-color: #d5dce6; cursor: not-allowed; }
+.hero-card .btn-primary { background: #f1f6ff; border-color: transparent; color: #213d64; }
+.hero-card .btn-secondary { color: white; background: #344f75; border-color: #8fa3bf; }
+.hero-card .btn:disabled { color: #c2ccda; background: #44556e; border-color: #8393aa; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: .25rem;
+  max-width: 100%; padding: .2rem .65rem; border: 1px solid #cbdcf4; border-radius: 999px;
+  background: var(--blue-pale); color: #335785; font-size: .875rem; font-weight: 620; line-height: 1.4;
+}
+.question-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0 0 1.1rem; }
+.question-head .muted { font-size: .875rem; }
+.question { scroll-margin-top: 1rem; }
+.question .question-stem {
+  margin-block: 0 1.2rem; padding: 0; font-size: clamp(1.14rem, 2.25vw, 1.54rem);
+  line-height: 1.7; font-weight: 660; color: #1f304a; white-space: pre-line; text-wrap: pretty; overflow-wrap: anywhere;
+}
+.question .question-stem:focus { outline: none; }
+.options { display: grid; gap: .65rem; }
+.option {
+  display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 3.25rem;
+  padding: .68rem .85rem; border: 1.4px solid #cdd9e6; border-radius: .84rem;
+  background: white; color: var(--ink); text-align: start; font-size: 1rem; line-height: 1.6; cursor: pointer;
+  transition: background-color .14s ease, border-color .14s ease;
+}
+.option-label {
+  flex: 0 0 auto; display: inline-grid; place-items: center; min-width: 2rem; height: 2rem;
+  border-radius: .54rem; background: #eef2f8; color: #425671; font-size: .96rem; line-height: 1; font-weight: 700;
+}
+.option-text { flex: 1 1 auto; min-width: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.option-mark { flex: 0 0 auto; margin-inline-start: auto; padding-inline-start: .1rem; font-weight: 700; font-size: .875rem; }
+.option-mark:empty { display: none; }
+.option.selected { border-color: #547cb3; background: #eff5ff; color: #234b7d; }
+.option.selected .option-label { color: #fff; background: var(--blue); }
+.option.correct { border-color: var(--green-border); background: var(--green-pale); color: var(--green); }
+.option.correct .option-label { background: #d3eade; color: var(--green); }
+.option.incorrect { border-color: var(--red-border); background: var(--red-pale); color: var(--red); }
+.option.incorrect .option-label { background: #f5d7d8; color: var(--red); }
+.option:disabled { opacity: 1; -webkit-text-fill-color: currentColor; cursor: default; }
+.option-hint { display: block; margin-block: -.5rem .8rem; }
+.question-index, .progress-count { margin: 0; color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.question-index { margin-inline-start: auto; }
+.choice-actions { margin-top: .85rem; }
+.choice-actions + .question-actions { margin-top: 1.15rem; }
+.feedback {
+  margin-block: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .8rem;
+  background: #f4f7fb; color: #2c4965; overflow-wrap: anywhere;
+}
+.feedback.correct { border-color: var(--green-border); color: var(--green); background: var(--green-pale); }
+.feedback.incorrect { border-color: var(--red-border); color: var(--red); background: var(--red-pale); }
+.feedback-title { display: block; margin: 0 0 .18rem; font-size: 1rem; font-weight: 720; color: inherit; }
+.feedback p { margin: .22rem 0; }
+.feedback > :last-child { margin-bottom: 0; }
+.progress-card, .nav-card { --card-pad: clamp(1rem, 2.1vw, 1.5rem); }
+.progress {
+  overflow: hidden; width: 100%; height: .56rem; margin-block: .7rem .8rem; border-radius: 999px;
+  background: #e1e9f3; color: var(--blue); accent-color: var(--blue);
+}
+.progress-fill { display: block; height: 100%; border-radius: inherit; background: #416baa; }
+.nav-card > summary, .card summary { display: flex; align-items: center; justify-content: space-between; gap: .6rem; list-style: none; min-height: 2.75rem; font-weight: 680; color: var(--ink); cursor: pointer; }
+.nav-card > summary::-webkit-details-marker, .card summary::-webkit-details-marker { display: none; }
+.card details > summary::after, details.card > summary::after { content: "+"; flex-shrink: 0; font-size: 1.25rem; color: var(--label); font-weight: 500; }
+.card details[open] > summary::after, details.card[open] > summary::after { content: "−"; }
+.navigator {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem,1fr)); gap: .38rem;
+  max-height: 22rem; max-height: min(22rem, 48dvh);
+  overflow: auto; overscroll-behavior: contain; padding: .3rem; margin: .3rem -.3rem 0; scrollbar-color: #bdcadb transparent;
+}
+.nav-cell {
+  min-width: 0; min-height: 2.75rem; padding: .25rem .12rem; border-radius: .52rem; border: 1px solid #d5deeb;
+  font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.25; text-align: center;
+  background: #fff; color: #46576c; cursor: pointer;
+}
+.nav-cell.answered { background: var(--green-pale); border-color: #a3c9b9; color: var(--green); }
+.nav-cell.wrong { background: var(--red-pale); border-color: #deb1b6; color: var(--red); }
+.nav-cell.pending { background: var(--warm-paper); border-color: #dfc59c; color: #78531e; }
+.nav-cell:is(.answered,.pending)::after { display: inline-block; margin-inline-start: .13em; font-size: .74em; font-weight: 700; }
+.nav-cell.answered::after { content: "✓"; }
+.nav-cell.wrong::after { content: "×"; }
+.nav-cell.pending::after { content: "·"; }
+.nav-cell.current { border: 2px solid var(--blue); box-shadow: inset 0 0 0 1px #fff; font-weight: 760; }
+.nav-cell:focus-visible { position: relative; z-index: 1; }
+.nav-card > .section-title { margin: 0; }
+.nav-card[open] > .small-note { margin: .3rem 0 .55rem; }
+
+.main-shell > .bank-card, .main-shell > .notice { margin-top: 1rem; }
+.bank-card, .confirm-panel { max-width: 100%; }
+.bank-card .muted { max-width: 64ch; }
+.import-help { margin-top: .65rem; padding-top: .38rem; border-top: 1px solid #e0e8f2; }
+.import-help > summary { justify-content: flex-start; width: fit-content; font-size: .92rem; }
+.import-help > p { margin: .25rem 0 .6rem; font-size: .94rem; }
+.storage-warning { margin-block-start: 1rem; padding: .62rem .85rem; border-radius: .65rem; color: #71511d; background: #fff5df; }
+.confirm-panel { max-width: 44rem; margin-inline: auto; }
+
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem,100%), 1fr));
+  gap: .7rem; margin-block: 1.15rem;
+}
+.metric {
+  min-width: 0; display: grid; align-content: center; align-items: baseline; gap: .1rem;
+  border: 1px solid var(--line); border-radius: .9rem; padding: .78rem .95rem; background: #f6f9fc;
+  color: var(--muted); font-size: .875rem; overflow-wrap: anywhere;
+}
+.metric strong, .metric b, .metric dd { font-size: 1.5rem; font-weight: 710; line-height: 1.35; color: #294b7a; font-variant-numeric: tabular-nums; }
+.metric dd { margin: 0; }
+.result-card { border-color: #cad9ec; }
+.result-title { margin-bottom: .35rem; }
+.score-line { margin: .1rem 0 .35rem; color: #284e83; font-size: clamp(1.9rem, 4.7vw, 3rem); font-weight: 735; line-height: 1.35; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.result-card .metric:first-child { background: #edf7f1; border-color: #c6e0d4; }
+.result-card .metric:first-child .metric-value { color: var(--green); }
+.result-card .metric:nth-child(2) { background: #fff4f2; border-color: #edd4d3; }
+.result-card .metric:nth-child(2) .metric-value { color: #8b4249; }
+.result-card .metric:last-child .metric-value { color: #4c607b; }
+.review-card { min-width: 0; }
+.review-filters { margin: 1rem 0 .3rem; }
+.review-filters .btn { min-height: 2.75rem; min-width: 4.3rem; padding: .42rem .85rem; font-size: .875rem; border-radius: 100px; }
+.review-filters .btn[aria-pressed="true"] { border-color: #6383ae; color: #214a7f; background: #e6f0ff; box-shadow: inset 0 0 0 1px #7797c1; }
+.review-item { padding-block: 1.08rem; }
+.review-item + .review-item { border-top: 1px solid var(--line); }
+.review-item:last-child { padding-bottom: 0; }
+.review-item p { margin-block: .4rem; overflow-wrap: anywhere; }
+.review-meta { color: var(--label); font-size: .875rem; font-weight: 620; }
+.review-stem { margin-block: .45rem; white-space: pre-line; }
+.review-answer { margin-top: .55rem; color: var(--green); white-space: pre-line; }
+.review-pick { white-space: pre-line; }
+.confirm-panel { border-color: #dbc7a4; background: #fffaf2; }
+.confirm-panel > h2, .confirm-panel > h3 { color: #71511d; }
+
+input[type="file"] { min-width: 0; max-width: 100%; font-size: .875rem; }
+input[type="file"]::file-selector-button {
+  min-height: 2.75rem; padding: .42rem .87rem; margin-inline-end: .5rem; border: 1px solid #bdcddd;
+  border-radius: .65rem; font: inherit; font-weight: 620; color: #244a77; background: white; cursor: pointer;
+}
+textarea, input[type="text"], input[type="search"] {
+  display: block; width: 100%; border-radius: .68rem; padding: .6rem .7rem; border: 1px solid #b7c8db; background: white; color: var(--ink);
+}
+textarea { resize: vertical; min-height: 7rem; line-height: 1.65; }
+pre { max-width: 100%; overflow: auto; padding: .85rem; border-radius: .65rem; background: #f1f5fa; color: #344b6e; font-size: .875rem; line-height: 1.5; }
+code { overflow-wrap: anywhere; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) { background: var(--blue-dark); border-color: var(--blue-dark); }
+  .btn-secondary:hover:not(:disabled), .btn:not(.btn-primary):not(.btn-secondary):hover:not(:disabled) { background: #f2f6fc; border-color: #8ca5c2; }
+  .hero-card .btn-primary:hover:not(:disabled) { background: #dbeaff; border-color: #dbeaff; }
+  .hero-card .btn-secondary:hover:not(:disabled) { background: #425f87; border-color: #c2d2e7; }
+  .option:not(.selected):not(.correct):not(.incorrect):not(:disabled):not([aria-disabled="true"]):hover { background: #f5f8fd; border-color: #9bb1cc; }
+  .nav-cell:hover { border-color: #6f8cae; }
+  .card summary:hover { color: var(--blue); }
+}
+@media (min-width: 48rem) {
+  .home-layout { grid-template-columns: minmax(0,1.75fr) minmax(15rem,.85fr); }
+  .home-layout > .hero-card, .home-layout > .side-card { min-height: 100%; }
+  .header-inner { min-height: 5rem; }
+}
+@media (min-width: 57rem) {
+  .quiz-layout { grid-template-columns: minmax(0, 1fr) minmax(16.5rem, 19rem); }
+  .quiz-side { position: sticky; top: 1rem; }
+}
+@media (max-width: 33rem) {
+  :root { --radius: 1.03rem; }
+  .brand-copy { display: grid; gap: .1rem; }
+  .brand-name { font-size: 1.1rem; }
+  .brand-description { font-size: .81rem; line-height: 1.35; }
+  .brand-mark { width: 2.38rem; height: 2.38rem; }
+  .header-inner { min-height: 4.25rem; }
+  .hero-card::after { width: 27%; opacity: .65; }
+  .actions { gap: .5rem; }
+  .actions .btn { flex-grow: 1; }
+  .metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .option { padding-inline: .62rem; gap: .55rem; }
+  .option-mark { font-size: .81rem; }
+  .option-label { min-width: 1.9rem; height: 1.9rem; }
+}
+@media (max-width: 20rem) {
+  .edition-label { display: none; }
+  .metrics { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) {
+  .option.selected, .option.incorrect, .option.correct, .nav-cell.current { outline: 2px solid Highlight; outline-offset: -3px; }
+  .progress-fill { background: Highlight; }
+}
+@media print {
+  body, .card, .hero-card { color: #111; background: white; box-shadow: none; }
+  .hero-card h1, .hero-card .eyebrow, .hero-card .intro { color: #111; }
+  .shell { max-width: none; width: 100%; }
+  .quiz-layout, .home-layout { display: block; }
+  .quiz-side, .site-footer, .actions, .card summary::after, .hero-card::after, .skip-link { display: none; }
+  .site-header { padding: 0; background: white; }
+  .main-shell { padding-block: .75rem; }
+  .card { border: 0; padding: .5rem 0; }
+  .review-item, .option, .metric { break-inside: avoid; }
+}
+
+</style>
+  <noscript><style>.loading-panel{display:none}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到练习内容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand" aria-label="温故，上海理工大学思政期末客观题库">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+          <rect width="48" height="48" rx="13" fill="#263b67"/>
+          <path d="M10 13.6h9.8c3.5 0 5.9 1.2 7.1 3.5V37c-1.3-2.2-3.7-3.4-7.1-3.4H10z" fill="#fff"/>
+          <path d="M27 17c1.3-2.3 3.6-3.5 7-3.5h4v20.1h-4c-3.3 0-5.6 1.1-7 3.4z" fill="#bddbff"/>
+          <path d="M30.2 10.5h5v11.4l-2.5-1.8-2.5 1.8z" fill="#ffbd93"/>
+        </svg>
+        <span class="brand-copy"><span class="brand-name">温故</span><span class="brand-description">上海理工大学思政期末客观题库</span></span>
+      </div>
+      <div class="edition-label" aria-label="个人复习本"><span class="edition-icon" aria-hidden="true"></span>个人复习本</div>
+    </div>
+  </header>
+  <main class="shell main-shell" id="app" tabindex="-1">
+    <section class="card loading-panel" aria-busy="true" aria-label="正在打开练习室">
+      <h1>打开练习室</h1>
+      <p class="muted">正在读取题库与练习进度…</p>
+    </section>
+    <noscript>
+      <section class="card"><h1>请开启 JavaScript</h1><p>随机组卷、选择答案和本机进度保存需要浏览器开启 JavaScript。开启后刷新此页即可。</p></section>
+    </noscript>
+  </main>
+  <div class="sr-only" id="live-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+  <footer class="site-footer"><div class="shell footer-inner"><span>温故 <span aria-hidden="true">/</span> 个人练习本</span><span>同学整理 · 非校方网站</span></div></footer>
+<script>
+window.QUESTION_BANK = [{"id":"q001","type":"multiple","stem":"爱国主义与爱社会主义的一致性体现在（ ）","options":[{"id":"A","text":"社会主义制度的建立，为祖国的繁荣发展提供了可靠的保障"},{"id":"B","text":"社会主义在中国不是一句空洞的口号，而是集中代表着、体现着、实现着国家、民族和人民的根本利益"},{"id":"C","text":"中国的历史和现实充分证明，只有社会主义才能救中国，只有改革开放才能发展中国"},{"id":"D","text":"中国的历史和现实充分证明，中国共产党是高举爱国主义旗帜并躬身实践的光辉典范"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q002","type":"single","stem":"（ ）是一定社会形态社会性质的集中体现，在一个社会的思想观念体系中处于主导地位，体现着社会制度、社会运行的基本原则和社会发展的基本方向。","options":[{"id":"A","text":"人生观"},{"id":"B","text":"法治素质"},{"id":"C","text":"核心价值观"},{"id":"D","text":"思想道德素质"}],"answers":["C"],"points":0.5},{"id":"q003","type":"single","stem":"坚持总体国家安全观，必须坚持国家利益至上，以人民安全为宗旨，以政治安全为根本，以经济安全为基础，以军事、科技、文化、社会安全为保障，以促进国际安全为依托，统筹外部安全和内部安全、国土安全和国民安全、传统安全和非传统安全、自身安全和共同安全，统筹维护国家安全和塑造国家安全。坚持总体国家安全观，归根到底是为了（ ）","options":[{"id":"A","text":"顺应世界变化发展的新趋势"},{"id":"B","text":"增强全民国家安全意识"},{"id":"C","text":"破解国家发展中遇到的安全难题"},{"id":"D","text":"确保中华民族伟大复兴进程不被迟滞甚至中断"}],"answers":["D"],"points":0.5},{"id":"q004","type":"multiple","stem":"近年来，《中国汉字听写大会》《中国诗词大会》《中国成语大会》《经典咏流传》《朗读者》等节目广受欢迎。这类节目符合国情、接地气，从中华历史和优秀传统文化资源中汲取养分，增进了人们对祖国悠久历史、深厚文化的理解和接受，是人们爱国主义情感培育和发展的重要条件。中华优秀传统文化是（ ）","options":[{"id":"A","text":"中华民族精神的核心"},{"id":"B","text":"中华民族得以延续的文化基因"},{"id":"C","text":"我们在世界文化激荡中站稳脚跟的根基"},{"id":"D","text":"中华民族的精神命脉"}],"answers":["B","C","D"],"points":0.5},{"id":"q005","type":"multiple","stem":"关于为人民服务，下列说法正确的是（ ）","options":[{"id":"A","text":"为人民服务是社会主义道德建设的原则"},{"id":"B","text":"为人民服务是社会主义经济基础和人际关系的客观要求"},{"id":"C","text":"考虑到当前我国的实际情况，为人民服务只适合于少数先进分子而不能推广到全体人民"},{"id":"D","text":"只有树立以为人民服务为核心的人生观，才是科学高尚的人生观"}],"answers":["B","D"],"points":0.5},{"id":"q006","type":"multiple","stem":"把集体主义看作是对“个人的压制”、是对“个性的束缚”的思想，错误在于（ ）","options":[{"id":"A","text":"没有认清社会主义集体主义可以促进和保障个人正当利益的实现，使个人的才能、价值得到充分发挥的问题"},{"id":"B","text":"没有认清只有在集体中，个人才能获得全面发展，只有在集体中，才可能有个人自由的问题"},{"id":"C","text":"没有看到个人利益应当得到尊重的问题"},{"id":"D","text":"没有认清集体主义对于培养人们健全人格、鲜明个性和创新精神提供了道义保障的问题"}],"answers":["A","B","D"],"points":0.5},{"id":"q007","type":"single","stem":"各族人民的最高利益和神圣职责是（ ）","options":[{"id":"A","text":"建设中国特色社会主义"},{"id":"B","text":"弘扬民族优良文化"},{"id":"C","text":"改革创新"},{"id":"D","text":"维护民族团结和祖国统一"}],"answers":["D"],"points":0.5},{"id":"q008","type":"multiple","stem":"中国特色社会主义法治道路本质上是中国特色社会主义道路在法治领域的具体体现。走中国特色社会主义法治道路，必须坚持法律面前人人平等。平等是（ ）","options":[{"id":"A","text":"社会主义法律的基本属性"},{"id":"B","text":"社会主义法治的基本要求"},{"id":"C","text":"社会主义法治最根本的保证"},{"id":"D","text":"推进全面依法治国的根本目的"}],"answers":["A","B"],"points":0.5},{"id":"q009","type":"single","stem":"全面提高公民道德素质，要坚持依法治国和以德治国相结合，加强社会公德，职业道德，家庭美德，个人品德教育，弘扬中华传统美德，弘扬时代新风。下列选项中，即是道德规范又是法律原则的是","options":[{"id":"A","text":"爱岗敬业"},{"id":"B","text":"诚实守信"},{"id":"C","text":"助人为乐"},{"id":"D","text":"勤俭持家"}],"answers":["B"],"points":0.5},{"id":"q010","type":"multiple","stem":"以下选项中属于我国宪法的基本原则的有（ ）","options":[{"id":"A","text":"党的领导原则"},{"id":"B","text":"权力制衡原则"},{"id":"C","text":"私有财产神圣不可侵犯原则"},{"id":"D","text":"社会主义法治原则"}],"answers":["A","D"],"points":0.5},{"id":"q011","type":"multiple","stem":"个人理想与社会理想的关系包括（ ）","options":[{"id":"A","text":"个人理想体现着社会理想"},{"id":"B","text":"社会理想决定、制约着个人理想"},{"id":"C","text":"社会理想是个人理想的凝聚和升华"},{"id":"D","text":"个人理想要服从于全社会的共同理想"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q012","type":"multiple","stem":"党的二十大报告指出，党的十八大召开后的十年来，我们经历了对党和人民事业具有重大现实意义和深远历史意义的三件大事，这三件大事是（ ）","options":[{"id":"A","text":"迎来中国共产党成立一百周年"},{"id":"B","text":"中国特色社会主义进入新时代"},{"id":"C","text":"完成脱贫攻坚、全面建成小康社会的历史任务，实现第一个百年奋斗目标"},{"id":"D","text":"基本实现社会主义现代化"}],"answers":["A","B","C"],"points":0.5},{"id":"q013","type":"single","stem":"社会主义核心价值观中，哪些内容体现的是公民个人层面的价值要求（ ）","options":[{"id":"A","text":"富强、民主、文明、和谐"},{"id":"B","text":"自由、平等、公正、法治"},{"id":"C","text":"爱国、敬业、诚信、友善"},{"id":"D","text":"社会主义荣辱观"}],"answers":["C"],"points":0.5},{"id":"q014","type":"multiple","stem":"拜金主义、享乐主义与极端个人主义人生观的共同特征是（ ）","options":[{"id":"A","text":"都是剥削阶级的人生观"},{"id":"B","text":"都没有把握个人与社会的正确关系"},{"id":"C","text":"对人的需要的理解都是片面的"},{"id":"D","text":"都无视人的全面性和人生的整体需要"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q015","type":"multiple","stem":"集体主义是社会主义道德的原则，是调节国家利益、社会整体利益和个人利益关系的基本原则。集体主义强调（ ）","options":[{"id":"A","text":"个人利益应当无条件服从集体利益"},{"id":"B","text":"国家利益高于个人利益"},{"id":"C","text":"集体利益是所有个人利益的总和"},{"id":"D","text":"重视和保障个人的正当利益"}],"answers":["B","D"],"points":0.5},{"id":"q016","type":"single","stem":"在道德的历史发展中出现了多种历史类型，其中出现最早的是（ ）","options":[{"id":"A","text":"原始社会的道德"},{"id":"B","text":"奴隶社会的道德"},{"id":"C","text":"封建社会的道德"},{"id":"D","text":"资本主义的道德"}],"answers":["A"],"points":0.5},{"id":"q017","type":"single","stem":"推进全面依法治国的根本保证是（ ）","options":[{"id":"A","text":"党的领导"},{"id":"B","text":"中国特色社会主义制度"},{"id":"C","text":"中国特色社会主义法治理论"},{"id":"D","text":"依宪治国、依宪执政"}],"answers":["A"],"points":0.5},{"id":"q018","type":"single","stem":"青年马克思在谈到选择职业的理想和价值时曾经写道：“如果我们选择了最能为人类福利而劳动的职业，那么，重担就不能把我们压倒，因为这是为大家而献身；那时我们所感到的就不是可怜的、有限的、自私的乐趣，我们的幸福将属于千百万人，我们的事业将默默地、但是永恒发挥作用地存在下去，面对我们的骨灰，高尚的人们将洒下热泪。”这体现了正确的择业观中（ ）的要求。","options":[{"id":"A","text":"树立崇高的职业理想"},{"id":"B","text":"服从社会发展的需要"},{"id":"C","text":"服从个人发展的需要"},{"id":"D","text":"培养创业的勇气和能力"}],"answers":["A"],"points":0.5},{"id":"q019","type":"single","stem":"近年来，从“彭宇案”掀起的轩然大波，到“扶老被诬伤老，好人败诉赔钱”等事件的一再发生，使历来推崇“助人为乐”的国人遭遇考验。2013年8月1日，《深圳特区救助人权益保护规定》的正式实施，填补了国内公民救助行为立法的空白。为此，有媒体撰文《“好人法”释放道德正能量》，认为该规定无疑会释放出挺好人、做好人的正能量，对社会风气的净化不无益处。法律之所以能释放道德正能量，是因为（ ）","options":[{"id":"A","text":"法律是道德的归宿"},{"id":"B","text":"法律是道德的基础"},{"id":"C","text":"法律是道德的前提"},{"id":"D","text":"法律是道德的支撑"}],"answers":["D"],"points":0.5},{"id":"q020","type":"multiple","stem":"以下关于信念的表述正确的是（ ）","options":[{"id":"A","text":"对美好未来的向往和追求"},{"id":"B","text":"认知、情感和意志的有机统一体"},{"id":"C","text":"对客观事物的本质和发展规律的正确反映"},{"id":"D","text":"离开信念这种对奋斗目标的执着向往和追求，理想寸步难行"}],"answers":["B","D"],"points":0.5},{"id":"q021","type":"multiple","stem":"中华传统美德的基本精神包括（ ）","options":[{"id":"A","text":"重视整体利益.强调责任奉献"},{"id":"B","text":"强调道德修养，注重道德践履"},{"id":"C","text":"提倡人伦价值，重视道德义务"},{"id":"D","text":"追求精神境界，向往理想人格"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q022","type":"single","stem":"中国特色社会主义法律体系的主干是（ ）","options":[{"id":"A","text":"宪法"},{"id":"B","text":"法律"},{"id":"C","text":"行政法规"},{"id":"D","text":"党内法规"}],"answers":["B"],"points":0.5},{"id":"q023","type":"multiple","stem":"我国行政执法的主体包括（ ）","options":[{"id":"A","text":"中国共产党"},{"id":"B","text":"中央和地方各级政府"},{"id":"C","text":"各级政府中享有执法权的下属行政机构"},{"id":"D","text":"公安局、检察院和法院"}],"answers":["B","C"],"points":0.5},{"id":"q024","type":"multiple","stem":"国家艺术基金资助项目、新编历史晋剧《日昇昌票号》里有这样的情节:当饥寒交迫的魏老太拿着被水浸过的汇票来兑银子，伙计难辨数额怎么办?日昇昌票号大掌柜雷履泰责人详查账目底簿，当机立断，兑!当伙计忽略差价少给客商兑了七两八钱银子怎么办?雷履泰斩钉截铁，补齐!正是靠着这种诚信精神，日昇昌票号实现了分号遍布全国几十个城市、商埠重镇，以“汇通天下”著称于世。诚信是社会主义核心价值观的重要内容，是（ ）","options":[{"id":"A","text":"个人立身处世的基本价值规范"},{"id":"B","text":"社会存续发展的重要价值基石"},{"id":"C","text":"社会主义职业道德的规范之一"},{"id":"D","text":"中华传统美德的根本要求"}],"answers":["A","B","C"],"points":0.5},{"id":"q025","type":"multiple","stem":"中国人民在长期奋斗中培育、继承、发展起来的伟大民族精神，为中国发展和人类文明进步提供了强大精神动力。具体包括（ ）","options":[{"id":"A","text":"伟大创造精神"},{"id":"B","text":"伟大奋斗精神"},{"id":"C","text":"伟大团结精神"},{"id":"D","text":"伟大梦想精神"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q026","type":"multiple","stem":"关于道德，下列说法正确的是（ ）","options":[{"id":"A","text":"有什么样的社会经济关系，相应地就有什么样的道德"},{"id":"B","text":"道德是内心的法律，法律是成文的道德"},{"id":"C","text":"在阶级社会中，被统治阶级的道德总是处于从属的地位"},{"id":"D","text":"道德作为一种调节方式，主要是被颁布、制定或规定出来的"}],"answers":["A","B","C"],"points":0.5},{"id":"q027","type":"single","stem":"2018年3月11日通过的《中华人民共和国宪法修正案》关于宪法第三条第三款中人民代表大会产生的国家机关增加的内容是（ ）","options":[{"id":"A","text":"行政机关"},{"id":"B","text":"监察机关"},{"id":"C","text":"审判机关"},{"id":"D","text":"检察机关"}],"answers":["B"],"points":0.5},{"id":"q028","type":"single","stem":"社会主义道德建设的核心是（ ）","options":[{"id":"A","text":"爱国主义"},{"id":"B","text":"集体主义"},{"id":"C","text":"为人民服务"},{"id":"D","text":"社会主义荣辱观"}],"answers":["C"],"points":0.5},{"id":"q029","type":"single","stem":"“理想信念是一个思想认识问题，更是一个实践问题”，这句话的含义是（ ）","options":[{"id":"A","text":"科学理想的确立对于人的成长至关重要"},{"id":"B","text":"只有实践才是通往理想彼岸的桥梁"},{"id":"C","text":"理想与实践无关"},{"id":"D","text":"实践与理想是对立统一的"}],"answers":["B"],"points":0.5},{"id":"q030","type":"multiple","stem":"2018年4月，十三届全国人民代表大会第一次会议通过《宪法修正案》。把国家倡导的社会主义核心价值观正式写入宪法，进一步凸显了社会主义核心价值观的重大意义。社会主义核心价值观是（ ）","options":[{"id":"A","text":"坚持和发展中国特色社会主义的价值遵循"},{"id":"B","text":"构建人类命运共同体的行动指南"},{"id":"C","text":"增进社会团结和谐的最大公约数"},{"id":"D","text":"提高国家文化软实力的迫切要求"}],"answers":["A","C","D"],"points":0.5},{"id":"q031","type":"single","stem":"我国的法治同西方资本主义国家的法治最大的区别是（ ）","options":[{"id":"A","text":"坚持党的领导"},{"id":"B","text":"坚持以人民为中心"},{"id":"C","text":"坚持中国特色社会主义制度"},{"id":"D","text":"坚持中国特色社会主义法治理论"}],"answers":["A"],"points":0.5},{"id":"q032","type":"multiple","stem":"作为社会意识的道德一经产生，便有相对独立性。这种相对独立性表现为（ ）","options":[{"id":"A","text":"道德的历史继承性"},{"id":"B","text":"道德对社会发展具有能动的反作用"},{"id":"C","text":"在阶级社会里道德具有阶级性"},{"id":"D","text":"道德随着社会经济关系的变化而变化"}],"answers":["A","B"],"points":0.5},{"id":"q033","type":"single","stem":"我国现行宪法是（ ）年制定的","options":[{"id":"A","text":"1949"},{"id":"B","text":"1954"},{"id":"C","text":"1978"},{"id":"D","text":"1982"}],"answers":["D"],"points":0.5},{"id":"q034","type":"single","stem":"道德在本质上是（ ）","options":[{"id":"A","text":"知行合一的"},{"id":"B","text":"具有相对独立性的"},{"id":"C","text":"具有历史继承性的"},{"id":"D","text":"具有能动的反作用的"}],"answers":["A"],"points":0.5},{"id":"q035","type":"multiple","stem":"民族精神与时代精神的关系为（ ）","options":[{"id":"A","text":"二者共同构成当今时代的中国精神"},{"id":"B","text":"民族精神赋予中国精神以民族特征"},{"id":"C","text":"时代精神赋予中国精神以时代内涵"},{"id":"D","text":"二者紧密关联、交融汇通"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q036","type":"single","stem":"道德修养是一个循序渐进的过程，古人云：“积土成山，风雨兴焉；积水成渊，蛟龙生焉；积善成德，而神明自得，圣心备焉。古不积跬步，无以至千里；不积小流，无以成江海。”下列名言中与这段话在含义上近似的是（ ）","options":[{"id":"A","text":"仁远乎哉？我欲仁，斯仁至矣"},{"id":"B","text":"勿以善小而不为，勿以恶小而为之"},{"id":"C","text":"君子求诸己，小人求诸人"},{"id":"D","text":"有能一日用其力于仁矣乎？我未见力不足者"}],"answers":["B"],"points":0.5},{"id":"q037","type":"multiple","stem":"坚持全面依法治国，是中国特色社会主义国家制度和国家治理体系的显著优势。我国社会主义法治凝聚着我们党治国理政的理论成果和实践经验，是制度之治最基本最稳定最可靠的保障。法治兴则国兴，法治强则国强。法治是（ ）","options":[{"id":"A","text":"解决一切问题的总钥匙"},{"id":"B","text":"治国理政的基本方式"},{"id":"C","text":"国家治理体系和治理能力的重要依托"},{"id":"D","text":"国家核心竞争力的重要内容"}],"answers":["B","C","D"],"points":0.5},{"id":"q038","type":"multiple","stem":"我国在建设社会主义法治国家的道路上不断探索，继2011年宣布中国特色社会主义法律体系已经形成之后，2014年又提出\"建设中国特色社会主义法治体系\"的目标。从\"法律体系\"到\"法治体系\"的变化体现在（ ）","options":[{"id":"A","text":"法治体系不仅有法律规范体系，还包括法治实施体系、法治监督体系、法治保障体系和党内法规体系"},{"id":"B","text":"法治体系强调科学立法、严格执法、公正司法、全民守法"},{"id":"C","text":"法治体系既要有法律的制定，也要保证法律的落实"},{"id":"D","text":"法治体系不仅仅是静态的法律文本，而且也是动态的法的实现"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q039","type":"single","stem":"党的十八大以来，为更好地适应我国国家安全面临的新形势新任务实现国家长治久安，我们党明确提出了总体国家安全观。总体国家安全观的宗旨是（ ）","options":[{"id":"A","text":"政治安全"},{"id":"B","text":"经济安全"},{"id":"C","text":"人民安全"},{"id":"D","text":"军事、文化、社会安全"}],"answers":["C"],"points":0.5},{"id":"q040","type":"single","stem":"按照我国诉讼法的规定，审判人员与案件有利害关系的，应主动回避。这体现了程序的（ ）","options":[{"id":"A","text":"合法性"},{"id":"B","text":"中立性"},{"id":"C","text":"参与性"},{"id":"D","text":"公开性"}],"answers":["B"],"points":0.5},{"id":"q041","type":"multiple","stem":"政治权利和自由是指公民作为国家政治生活主体依法享有的参加国家政治生活的权利和自由，是国家为公民直接参与政治活动提供的基本保障，这一基本权利具体包括（ ）","options":[{"id":"A","text":"人身自由权"},{"id":"B","text":"选举权和被选举权"},{"id":"C","text":"宗教信仰自由"},{"id":"D","text":"监督权"}],"answers":["B","D"],"points":0.5},{"id":"q042","type":"multiple","stem":"中华优秀传统文化源远流长，博大精深是中华文明的智慧结晶，蕴含着天下为公、民为根本、为政为德、革故鼎新、任人唯贤、天人合一、自强不息、厚德载物、讲信修睦、亲仁善邻等思想观念，这些（ ）","options":[{"id":"A","text":"与马克思主义理论一脉相承"},{"id":"B","text":"同科学社会主义价值观主张是有高度契合性"},{"id":"C","text":"完整体现了马克思主义的立场观点和方法"},{"id":"D","text":"体现着中国人民的宇宙观、天下观、社会观、道德观"}],"answers":["B","D"],"points":0.5},{"id":"q043","type":"single","stem":"全面提高公民道德素质，要坚持依法治国和以德治国相结合，加强社会公德，职业道德，家庭美德，个人品德教育，弘扬中华传统美德，弘扬时代新风。下列选项中，即是道德规范又是法律原则的是（ ）","options":[{"id":"A","text":"爱岗敬业"},{"id":"B","text":"诚实守信"},{"id":"C","text":"助人为乐"},{"id":"D","text":"勤俭持家"}],"answers":["B"],"points":0.5},{"id":"q044","type":"single","stem":"社会主义核心价值观，为人们确定和实现人生价值提供了基本遵循。人生价值评价主要是看一个人的人生活动是否符合社会的客观规律，其评价的根本尺度是（ ）","options":[{"id":"A","text":"历史标准"},{"id":"B","text":"政治标准"},{"id":"C","text":"经济标准"},{"id":"D","text":"文化标准"}],"answers":["A"],"points":0.5},{"id":"q045","type":"multiple","stem":"（ ）是积极有效的道德修养方法","options":[{"id":"A","text":"学思并重"},{"id":"B","text":"省察克治"},{"id":"C","text":"慎独自律"},{"id":"D","text":"积善成德"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q046","type":"multiple","stem":"个人品德是通过社会道德教育和个人自觉的道德修养所形成的稳定的心理状态和行为习惯。它是个体对某种道德要求认同和践履的结果，集中体现了道德认知、道德情感、道德意志和道德行为的内在统一。这表明个人品德是（ ）","options":[{"id":"A","text":"在实践活动锤炼而成的特殊品质"},{"id":"B","text":"在实践活动表现出来的行为的稳定倾向"},{"id":"C","text":"偶然的、短暂的道德行为现象"},{"id":"D","text":"个人行为的统一整体及知、情、意、行的综合体现"}],"answers":["A","B","D"],"points":0.5},{"id":"q047","type":"single","stem":"马克思说：“人只有为同时代人的完美、为他们的幸福而工作，自己才能达到完美。如果一个人只为自己劳动，他也许能够成为著名的学者、伟大的哲人、卓越的诗人，然而他永远不能成为完美的、真正伟大的人物。”这表明（ ）","options":[{"id":"A","text":"实现自我价值是创造社会价值的原因"},{"id":"B","text":"人生价值是自我价值和社会价值的统一"},{"id":"C","text":"人生社会价值可以代替自我价值"},{"id":"D","text":"个人价值的实现取决于他人的认可"}],"answers":["B"],"points":0.5},{"id":"q048","type":"multiple","stem":"一位社会学家发现大楼的一块玻璃坏了，起初他没太当回事，没过多久，他发现许多处窗户都破损了，经过调研后，他得出结论：一样东西如果有点破损，人们就会有意无意地加快它的破损速度，一样东西如果完好无损，或是及时维护，人们就会精心的护理。这就是著名的“破窗定律”。下列关于道德修养的名言与“破窗定律”内涵相近的是（ ）","options":[{"id":"A","text":"非知之难，行之惟难；非行之难，终之斯难"},{"id":"B","text":"善不可谓小而无益，不善不可谓小而无伤"},{"id":"C","text":"小善虽无大益,而不可不为。细恶虽无近祸,而不可不去"},{"id":"D","text":"见贤思齐焉，见不贤而内自省也"}],"answers":["B","C"],"points":0.5},{"id":"q049","type":"single","stem":"人类社会发展的历史表明，对一个民族、一个国家来说，最持久、最深层的力量是（ ）","options":[{"id":"A","text":"全社会共同认可的核心价值观"},{"id":"B","text":"文明的发展水平"},{"id":"C","text":"科技的发展水平"},{"id":"D","text":"生产力的发展水平"}],"answers":["A"],"points":0.5},{"id":"q050","type":"multiple","stem":"我国民法通则、合同法、物权法中，都有要求民事主体在进行民事活动时应当尊重社会公德，不得损害公共利益和经济秩序的内容，已经具有“公序良俗”的含义，2017年10月1日起施行的民法总则明确规定“民事主体从事民事活动，不得违反法律，不得违背公序良俗”，从民法基本原则的高度确立了禁止违反公序良俗的原则，这一规定体现了（ ）","options":[{"id":"A","text":"道德为法律提供价值基础"},{"id":"B","text":"对传统民法上的公序良俗原则的继承和发展"},{"id":"C","text":"法律为道德建设提供制度保障"},{"id":"D","text":"依法治国和以德治国的有机统一"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q051","type":"single","stem":"社会主义法律在国家和社会生活中的权威和尊严是建设社会主义法治国家的重要条件。法律权威是就国家和社会管理过程中法律的地位和作用而言的，是指（ ）","options":[{"id":"A","text":"法的强制性"},{"id":"B","text":"法的不可违抗性"},{"id":"C","text":"法的合理性"},{"id":"D","text":"法的规范性"}],"answers":["B"],"points":0.5},{"id":"q052","type":"single","stem":"个人与社会的关系，归根到底是（ ）","options":[{"id":"A","text":"个人理想与社会理想的关系"},{"id":"B","text":"个人价值与社会价值的关系"},{"id":"C","text":"个人人生观与社会核心价值体系的关系"},{"id":"D","text":"个人利益与社会整体利益的关系"}],"answers":["D"],"points":0.5},{"id":"q053","type":"single","stem":"我国国家宪法日是（ ）","options":[{"id":"A","text":"5月15日"},{"id":"B","text":"5月25日"},{"id":"C","text":"12月1日"},{"id":"D","text":"12月4日"}],"answers":["D"],"points":0.5},{"id":"q054","type":"multiple","stem":"我国法律文化有悠久的历史和传承，据《说文解字》阐释，汉语中“法”的古体是“灋”。“灋，刑也，水之如平，从水，廌所以触不直者去之，从去。”在古代，“法”主要表现为“刑”或“刑律”，“刑”既有刑戮、罪罚之意，也有规范之意;“廌”也称“獬豸”，是神话中的独角兽，它公正不阿，善断是非曲直。上述材料表明在传统文化中人们对法律的理解和诉求是（ ）","options":[{"id":"A","text":"法律寄托着惩恶扬善、匡扶正义的价值追求"},{"id":"B","text":"法律体现了君权神授的思想"},{"id":"C","text":"法律富含这公平如水、正义神圣的深刻意蕴"},{"id":"D","text":"法律具有至高无上的地位"}],"answers":["A","C"],"points":0.5},{"id":"q055","type":"single","stem":"每年的（ ）是我国的全民国家安全教育日","options":[{"id":"A","text":"3月15日"},{"id":"B","text":"4月15日"},{"id":"C","text":"5月5日"},{"id":"D","text":"12月4日"}],"answers":["B"],"points":0.5},{"id":"q056","type":"single","stem":"全面推进依法治国，涉及立法、执法、司法、守法各个方面，……全面依法治国的总抓手是（ ）","options":[{"id":"A","text":"坚持有法可依，有法必依，执法必严，违法必究"},{"id":"B","text":"建设中国特色社会主义法治体系"},{"id":"C","text":"坚持依法治国和以德治国相结合"},{"id":"D","text":"坚持科学立法、严格执法、公正司法、全民守法"}],"answers":["B"],"points":0.5},{"id":"q057","type":"single","stem":"法律是成文的道德，道德是内心的法律。法律和思想道德的共同点在于（ ）","options":[{"id":"A","text":"都发挥引领和教化作用"},{"id":"B","text":"都发挥规范和强制作用"},{"id":"C","text":"都提供思想指引和价值基础"},{"id":"D","text":"都属于上层建筑的重要组成部分"}],"answers":["D"],"points":0.5},{"id":"q058","type":"single","stem":"中国特色社会主义法律体系是以我国全部现行法律规范按照一定的标准和原则划分为不同的法律部门，并由这些法律部门所构成的具有内在联系的统一整体，每一法律部门均由一系列调整相同类型社会关系的众多法律、法规所构成，下列选项中属于独立法律部门的是（ ）","options":[{"id":"A","text":"知识产权法"},{"id":"B","text":"商法"},{"id":"C","text":"公司法"},{"id":"D","text":"民法商法"}],"answers":["D"],"points":0.5},{"id":"q059","type":"multiple","stem":"2020年颁布的《中华人民共和国民法典》是新中国第一部以法典命名的法律，这部法典共七编，1260条，包括总则、物权、合同、人格权、婚姻、家庭、继承、侵权责任以及附则，被称为“社会生活的百科全书”。它系统地整合了新中国成立七十多年来司法实践中形成的民事法律规范，汲取和借鉴了中外优秀法治建设的有益成果，是一部具有鲜明中国特色、实践特色、时代特色的民法典，开创了我国法典编纂立法的先河。编纂民法典的重大意义是（ ）","options":[{"id":"A","text":"推进全面依法治国，推进国家法治体系和治理能力现代化的重大举措"},{"id":"B","text":"坚持和完善中国特色社会主义制度的现实需求"},{"id":"C","text":"坚持和完善社会主义基本经济制度、推动经济高质量发展的客观要求"},{"id":"D","text":"增进人民福祉，维护广大人民根本利益的必然要求"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q060","type":"single","stem":"我国宪法将“国家尊重和保障人权”规定为一项基本原则，法律的重要使命就是充分尊重和保障人权、人权的法律保障包括宪法保障，立法保障、行政保护和司法保障。其中，宪法保障是（ ）","options":[{"id":"A","text":"人权保障的前提和基础"},{"id":"B","text":"人权保障的重要条件"},{"id":"C","text":"人权保障的关键环节"},{"id":"D","text":"人权保障的最后防线"}],"answers":["A"],"points":0.5},{"id":"q061","type":"single","stem":"时代精神的核心是（ ）","options":[{"id":"A","text":"自强不息"},{"id":"B","text":"开拓进取"},{"id":"C","text":"改革创新"},{"id":"D","text":"守望相助"}],"answers":["C"],"points":0.5},{"id":"q062","type":"multiple","stem":"“天下之事，不难于立法，而难于法之必行。”法律的生命力在于实施，法律的权威也在于实施，守法是法律实施和实现的基本途径。对守法的正确理解是（ ）","options":[{"id":"A","text":"守法是指遵守宪法和法律"},{"id":"B","text":"守法是指行使法定的权利，履行法定的义务"},{"id":"C","text":"守法意味着一切组织和个人严格依法办事的活动和状态"},{"id":"D","text":"守法的主体是一切组织和个人"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q063","type":"single","stem":"习近平总书记在党的二十大报告中深刻指出：“全面依法治国是国家治理的一场深刻革命，关系党执政兴国，关系人民幸福安康，关系党和国家长治久安。必须更好发挥法治固根本、稳预期、利长远的保障作用，在法治轨道上全面建设社会主义现代化国家。”全面依法治国，关键在于（ ）","options":[{"id":"A","text":"加快形成严密的法治监督体系"},{"id":"B","text":"坚持依法治国与以德治国相结合"},{"id":"C","text":"坚持党领导立法、保证执法、支持司法、带头守法"},{"id":"D","text":"深入开展法治宣传教育"}],"answers":["C"],"points":0.5},{"id":"q064","type":"multiple","stem":"法律义务是指由一定的社会物质生活条件所制约的社会责任，是保证法律所规定的义务人按照权利人要求从事一定行为或不从事一定行为以满足权利人权益的法律手段。正确的有（ ）","options":[{"id":"A","text":"法律义务必须依法设定"},{"id":"B","text":"法律义务是一成不变的"},{"id":"C","text":"法律义务源于现实需要"},{"id":"D","text":"法律义务是义务人自主实施的行为"}],"answers":["A","C"],"points":0.5},{"id":"q065","type":"multiple","stem":"社会主义核心价值观（ ）为我们坚定核心价值观自信提供了充分的理由","options":[{"id":"A","text":"丰厚的历史底蕴"},{"id":"B","text":"强大的理论自信"},{"id":"C","text":"强大的道义力量"},{"id":"D","text":"坚实的现实基础"}],"answers":["A","C","D"],"points":0.5},{"id":"q066","type":"single","stem":"道德产生的主观条件是(　)","options":[{"id":"A","text":"个人利益与集体利益矛盾"},{"id":"B","text":"人的自我意识"},{"id":"C","text":"社会分工的不同"},{"id":"D","text":"社会关系"}],"answers":["B"],"points":0.5},{"id":"q067","type":"multiple","stem":"公平正义是法治思维的基本内容之一。公平正义主要包括权利公平、机会公平、规则公平和救济公平。权利公平包括（　）","options":[{"id":"A","text":"起点平等"},{"id":"B","text":"权利主体平等"},{"id":"C","text":"享有的权利，特别是基本权利平等"},{"id":"D","text":"权利保护和权利救济平等"}],"answers":["B","C","D"],"points":0.5},{"id":"q068","type":"multiple","stem":"在道德的功能系统中，最基本的功能包括（　）","options":[{"id":"A","text":"导向功能"},{"id":"B","text":"认识功能"},{"id":"C","text":"规范功能"},{"id":"D","text":"调节功能"}],"answers":["B","C","D"],"points":0.5},{"id":"q069","type":"single","stem":"社会主义核心价值观的先进性集中体现在（　）","options":[{"id":"A","text":"它是社会主义所坚持和追求的价值理念"},{"id":"B","text":"它吸纳了世界文明有益成果"},{"id":"C","text":"它是真切、具体、广泛的现实"},{"id":"D","text":"它扎根于中华优秀传统文化土壤"}],"answers":["A"],"points":0.5},{"id":"q070","type":"single","stem":"中国特色社会主义最本质的特征是（　）","options":[{"id":"A","text":"“五位一体”总体布局"},{"id":"B","text":"“四个全面”战略布局"},{"id":"C","text":"人民利益为根本出发点"},{"id":"D","text":"中国共产党的领导"}],"answers":["D"],"points":0.5},{"id":"q071","type":"single","stem":"“正义不应缺席，也不应迟到，迟到的正义是有瑕疵的正义”。这话说的是程序的（　）","options":[{"id":"A","text":"合法性"},{"id":"B","text":"参与性"},{"id":"C","text":"公开性"},{"id":"D","text":"时限性"}],"answers":["D"],"points":0.5},{"id":"q072","type":"single","stem":"理想和现实的统一性表现在（　）","options":[{"id":"A","text":"理想就是现实"},{"id":"B","text":"有了坚定的信念，理想就能自动变为现实"},{"id":"C","text":"现实是理想的基础，理想是现实的未来"},{"id":"D","text":"理想总是美好的，而现实中既有美好的一面，也有丑陋的一面"}],"answers":["C"],"points":0.5},{"id":"q073","type":"multiple","stem":"在个人理想与社会理想的关系上，下列论述正确的是（　）","options":[{"id":"A","text":"个人理想以社会理想为指引"},{"id":"B","text":"个人理想的实现，必须以社会理想的实现为前提和基础"},{"id":"C","text":"在整个理想体系中，社会理想是最根本、最重要的，而个人理想从属于社会理想"},{"id":"D","text":"社会理想是个人理想的凝练与升华"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q074","type":"multiple","stem":"关于西方所谓“普世价值”的说法，正确的是（　）","options":[{"id":"A","text":"西方所谓的“普世价值”，特指资本主义价值观"},{"id":"B","text":"西方所谓的“普世价值”，在实践上是虚伪的"},{"id":"C","text":"西方所谓的“普世价值”，唯我独尊、强施于人，旨在推行资本主义政治理念和制度模式"},{"id":"D","text":"反对西方所谓的“普世价值”，与人类社会存在共同价值并不矛盾"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q075","type":"single","stem":"社会主义核心价值观中，体现社会层面价值要求的是（　）","options":[{"id":"A","text":"富强、民主、文明、和谐"},{"id":"B","text":"自由、平等、公正、法治"},{"id":"C","text":"爱国、敬业、诚信、友善"},{"id":"D","text":"社会主义荣辱观"}],"answers":["B"],"points":0.5},{"id":"q076","type":"multiple","stem":"中国革命道德的主要内容包括（　）","options":[{"id":"A","text":"全心全意为人民服务"},{"id":"B","text":"为实现社会主义和共产主义理想而奋斗"},{"id":"C","text":"始终把革命利益放在首位"},{"id":"D","text":"修身自律，保持节操"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q077","type":"multiple","stem":"在我国现阶段，树立科学的人生观，就是要树立服务人民、奉献社会的人生观。这是因为，服务人民、奉献社会的人生观（　）","options":[{"id":"A","text":"能够实现个人与社会的有机统一"},{"id":"B","text":"是所有人都会自觉选择的人生观"},{"id":"C","text":"是建立在历史唯物主义基础之上的"},{"id":"D","text":"体现了先进性与广泛性的统一"}],"answers":["A","C","D"],"points":0.5},{"id":"q078","type":"single","stem":"《诗经》提出“夙夜在公”的道德要求，《尚书》也有“以公灭私，民其允怀”的思想，两者都体现了中华传统美德中的（　）的基本精神。","options":[{"id":"A","text":"重视整体利益,强调责任奉献"},{"id":"B","text":"推崇“仁爱”原则，注重以和为贵"},{"id":"C","text":"提倡人伦价值，重视道德义务"},{"id":"D","text":"追求精神境界，向往理想人格"}],"answers":["A"],"points":0.5},{"id":"q079","type":"multiple","stem":"邓小平曾经指出：“港澳、台湾、海外的爱国同胞，不能要求他们都拥护社会主义，但是至少也不能反对社会主义的新中国，否则怎么叫爱祖国呢？”这句话的含义是（　）","options":[{"id":"A","text":"作为港澳、台湾、海外的中华儿女不一定赞成祖国大陆实行的社会主义制度"},{"id":"B","text":"作为港澳、台湾、海外的中华儿女不能损害社会主义祖国的利益"},{"id":"C","text":"作为港澳、台湾、海外的中华儿女必须热爱社会主义中国"},{"id":"D","text":"作为港澳、台湾、海外的中华儿女只要承认世界上只有一个中国，承认台湾是中国领土不可分割的组成部分，就能够求维护祖国统一之同，存意识形态之异"}],"answers":["A","B","D"],"points":0.5},{"id":"q080","type":"single","stem":"社会主义核心价值观中，哪些内容体现的是国家层面的价值要求（　）","options":[{"id":"A","text":"富强、民主、文明、和谐"},{"id":"B","text":"自由、平等、公正、法治"},{"id":"C","text":"爱国、敬业、诚信、友善"},{"id":"D","text":"社会主义荣辱观"}],"answers":["A"],"points":0.5},{"id":"q081","type":"multiple","stem":"公平正义是法治思维的基本内容之一。公平正义主要包括权利公平、机会公平、规则公平和救济公平。机会公平包括（　）","options":[{"id":"A","text":"起点平等"},{"id":"B","text":"结果平等"},{"id":"C","text":"发展平等"},{"id":"D","text":"代际平等"}],"answers":["A","C","D"],"points":0.5},{"id":"q082","type":"single","stem":"习近平强调：“我为什么要对青年讲社会主义核心价值观的问题？是因为青年的价值观取向决定未来整个社会价值取向，而青年又处在价值观形成和确立的时期，抓好这一时期十分重要。这就像穿衣服扣扣子一样，如果第一粒扣子扣错了，剩余的扣子都会扣错。人生的扣子从一开始就要扣好。”从“人生的第一颗扣子就要扣好”强调（　）","options":[{"id":"A","text":"核心价值观是青年成长中的关键"},{"id":"B","text":"对青年的价值观教育需抓早抓实"},{"id":"C","text":"青年健康成长需要价值观引领"},{"id":"D","text":"核心价值观教育是青年的立身之本"}],"answers":["B"],"points":0.5},{"id":"q083","type":"single","stem":"中国革命道德是指中国共产党人、人民军队、一切先进分子和人民群众在中国革命、建设、改革中所形成的优秀道德，是马克思主义与中国革命、建设、改革的伟大实践相结合的产物，是中华民族极其宝贵的道德财富。中国革命道德的灵魂是（　）","options":[{"id":"A","text":"坚持社会主义和共产主义理想信念"},{"id":"B","text":"全心全意为人民服务"},{"id":"C","text":"始终把革命利益放在首位"},{"id":"D","text":"修身自律、保持节操"}],"answers":["A"],"points":0.5},{"id":"q084","type":"single","stem":"理想与现实是一对矛盾，它们是对立统一的关系。二者的统一性表现在（　）","options":[{"id":"A","text":"理想属于“应然”，现实属于“实然”"},{"id":"B","text":"理想是主观的，现实是客观的"},{"id":"C","text":"理想是完美的，现实是有缺陷的"},{"id":"D","text":"现实中包含着理想的因素，理想中也包含着现实"}],"answers":["D"],"points":0.5},{"id":"q085","type":"single","stem":"新时代爱国主义教育的着力点是（　）","options":[{"id":"A","text":"坚持实现中华民族伟大复兴的中国梦"},{"id":"B","text":"坚持依法治国和以德治国相结合"},{"id":"C","text":"坚持祖国统一和民族团结"},{"id":"D","text":"坚持立足中国又面向世界"}],"answers":["C"],"points":0.5},{"id":"q086","type":"single","stem":"社会主义道德区别和优越于其他社会形态道德的显著标志是（　）","options":[{"id":"A","text":"集体主义原则"},{"id":"B","text":"正确的义利观"},{"id":"C","text":"恪守诚信"},{"id":"D","text":"以为人民服务为核心"}],"answers":["D"],"points":0.5},{"id":"q087","type":"single","stem":"集体主义可以增强一个人恪尽职守、担当任事的责任心，可以激发一个人面对困难和危险不退缩的战斗力，赋予一个人光辉的人格、英雄的风范。集体主义最高层次的道德要求是（　）","options":[{"id":"A","text":"先公后私、先人后己"},{"id":"B","text":"顾全大局、遵纪守法"},{"id":"C","text":"无私奉献、一心为公"},{"id":"D","text":"热爱祖国、诚实劳动"}],"answers":["C"],"points":0.5},{"id":"q088","type":"single","stem":"在网络世界里，一句恶毒的话语、一个带节奏的帖子、一个随意剪切的视频，经过一次次传播后，影响可能被无限放大，给受害者及其家庭造成毁灭性打击。身处“人人都有麦克风”的网络社会，在享受多元表达的同时，每个人都可能成为网络暴力的受害者。如何有效治理网络暴力，成为社会治理面临的重要挑战。除了从道德层面进行教育和引导，倡导大家提高素质，尊重社会公德和伦理道德，还应该通过更加完善的法律制度保护受害者，追责施暴者，震慑违法行为，切实维护好广大网民的合法权益。整治网络暴力，共建清朗网络家园，既要靠道德，又要靠法律，这是因为（　）","options":[{"id":"A","text":"法律和道德都具有规范社会行为、维护社会秩序的作用"},{"id":"B","text":"法律和道德两种规范的实现方式相同"},{"id":"C","text":"法律和道德两种规范的实施载体相同"},{"id":"D","text":"法律和道德两种规范调节的领域相同"}],"answers":["A"],"points":0.5},{"id":"q089","type":"multiple","stem":"“天下之事，不难于立法，而难于法之必行”，这句话强调的是（　）","options":[{"id":"A","text":"科学立法"},{"id":"B","text":"严格执法"},{"id":"C","text":"公正司法"},{"id":"D","text":"全民守法"}],"answers":["B","C","D"],"points":0.5},{"id":"q090","type":"single","stem":"坚持全面依法治国首先要（　）","options":[{"id":"A","text":"坚持依宪治国"},{"id":"B","text":"坚持依法行政"},{"id":"C","text":"坚持依法执政"},{"id":"D","text":"坚持公正司法"}],"answers":["A"],"points":0.5},{"id":"q091","type":"single","stem":"人生观主要内容的三个方面相互联系、相辅相成，其中，人生观的核心是（　）","options":[{"id":"A","text":"人生目的"},{"id":"B","text":"人生态度"},{"id":"C","text":"人生价值"},{"id":"D","text":"人生信仰"}],"answers":["A"],"points":0.5},{"id":"q092","type":"multiple","stem":"下面关于爱国主义的论述正确的是（　）","options":[{"id":"A","text":"爱国主义的基本内涵是：爱祖国的大好河山、爱自己的骨肉同胞、爱祖国的文化、爱自己的国家"},{"id":"B","text":"不同历史时期产生的爱国主义有不同的内涵"},{"id":"C","text":"在共产主义社会，国家消亡了，爱国主义会失去存在的条件和意义"},{"id":"D","text":"在阶级社会，爱国主义具有阶级性"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q093","type":"single","stem":"2019年11月,中共中央、国务院印发的《新时代爱国主义教育实施纲要》指出，爱国主义是中华民族的民族心、民族魂，是中华民族最重要的精神财富，是中国人民和中华民族维护民族独立和民族尊严的强大精神动力。新时代爱国主义教育要面向全体人民、聚焦青少年。当前，对青少年进行爱国主义教育的主阵地是（　）","options":[{"id":"A","text":"手机和互联网"},{"id":"B","text":"精品读物"},{"id":"C","text":"思想政治理论课"},{"id":"D","text":"传统节日纪念活动"}],"answers":["C"],"points":0.5},{"id":"q094","type":"single","stem":"信念是认识、情感和意志的有机统一体，是人们在一定的认识基础上确立的对某种思想或事物的坚定不移并身体力行的心理状态和精神状态，信念是人们追求理想目标的强大动力，决定事业的成败。信念有不同的层次和类型，其中（　）","options":[{"id":"A","text":"高层次的信念决定低层次的信念"},{"id":"B","text":"低层次的信念代表了一个人基本信仰"},{"id":"C","text":"相同社会环境中生活的人们的信念始终一致"},{"id":"D","text":"各种信念没有科学与非科学之分"}],"answers":["A"],"points":0.5},{"id":"q095","type":"multiple","stem":"法律权威是指法律在社会中的作用力、影响力和公信力，是法律应有的尊严和生命，法律是否具有权威取决于（　）","options":[{"id":"A","text":"法律在实践中的实施程度"},{"id":"B","text":"法律本身的科学程度"},{"id":"C","text":"法律在国家和社会治理体系中的地位和作用"},{"id":"D","text":"法律被国际社会认同和尊崇的程度"}],"answers":["A","B","C"],"points":0.5},{"id":"q096","type":"multiple","stem":"1955年，钱学森冲破重重阻力，回到魂牵梦绕的祖国。当有人问他为什么回国时，他说：“我为什么要走回归祖国这条道路?我认为道理很简单。——鸦片战争近百年来，国人强国梦不息，抗争不断。革命先烈为兴邦，为了炎黄子孙的强国梦，献出了宝贵的生命，血沃中华热土。我个人作为炎黄子孙的一员，只能追随先烈的足迹。在千万般艰险中，探索追求，不顾及其他，再看看共和国的缔造者和建设者们，在百废待兴的贫瘠土地上，盯住国内的贫穷，国外的封锁，经过多少个风风雨雨的春秋，让一个社会主义新中国屹立于世界东方。想到这些，还有什么个人利益不能丢弃呢?”钱学森发自肺腑的言语，对我们在新时期弘扬爱国主义精神的启示是（　）","options":[{"id":"A","text":"科学没有国界，但科学家有祖国"},{"id":"B","text":"个人的理想要与国家的命运、民族命运相结合"},{"id":"C","text":"爱国主义与爱社会主义具有深刻的内在一致性"},{"id":"D","text":"爱国主义是爱国情感、爱国思想和爱国行为的高度统一"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q097","type":"single","stem":"法律由一定社会的物质生活条件所决定，其中决定法律本质、内容和发展方向的根本因素是（　）","options":[{"id":"A","text":"人口的素质和密度"},{"id":"B","text":"生产关系"},{"id":"C","text":"物质资料的生产方式"},{"id":"D","text":"地理环境"}],"answers":["C"],"points":0.5},{"id":"q098","type":"multiple","stem":"1949年春，毛泽东在宴请九三学社的朋友时说，“我和各位都是新中国的‘长工’，我们的主人是谁呢?不是地主老财或资本家，而是人民，四万万五千万中国人民，我们要全心全意为他们服务!”全心全意为人民服务是（　）","options":[{"id":"A","text":"贯穿中国革命道德始终的一根红线"},{"id":"B","text":"社会主义道德观的集中体现"},{"id":"C","text":"社会主义道德的原则"},{"id":"D","text":"先进性要求和广泛性要求的统一"}],"answers":["A","B","D"],"points":0.5},{"id":"q099","type":"multiple","stem":"法治和德治是治国理政不可或缺的两种方法。关于德治和法治，下列说法正确的有（　）","options":[{"id":"A","text":"法治是治国理政的基本方式"},{"id":"B","text":"德治是治国理政的基本方式"},{"id":"C","text":"德治主要依靠培育和弘扬道德等途径来推进和实施"},{"id":"D","text":"法治主要靠制定和实施法律规范的形式来推进和实施"}],"answers":["A","C","D"],"points":0.5},{"id":"q100","type":"single","stem":"（　）是公民权利保障的最后防线。既是解决个人之间权利纠纷的有效渠道，也是纠正和遏制行政机关侵犯公民权利的有力机制。","options":[{"id":"A","text":"宪法保障"},{"id":"B","text":"立法保障"},{"id":"C","text":"行政保障"},{"id":"D","text":"司法保障"}],"answers":["D"],"points":0.5},{"id":"q101","type":"multiple","stem":"法律规定公民有表达权，但权利依然要依法行使，尤其是“自媒体”时代，人人都有“麦克风”，处处都是“直播间”。这支“麦克风”并不是可以随心所欲使用的，应以法律的相关规定为界限。对公民行使法律权利界限的正确理解是（　）","options":[{"id":"A","text":"权利行使不能超过法定的限度"},{"id":"B","text":"权利行使的方式具有唯一性"},{"id":"C","text":"权利行使的目的要有正当性"},{"id":"D","text":"权利行使要遵循程序正当的原则"}],"answers":["A","C","D"],"points":0.5},{"id":"q102","type":"multiple","stem":"法律权利和法律义务的关系，就像一枚硬币的两面，密不可分。二者之间关系的正确表述是（　）","options":[{"id":"A","text":"法律权利与法律义务是相互依存的关系"},{"id":"B","text":"法律权利与法律义务是目的与手段的关系"},{"id":"C","text":"法律权利与法律义务具有顺序性"},{"id":"D","text":"有些法律权利与法律义务具有复合性的关系"}],"answers":["A","B","D"],"points":0.5},{"id":"q103","type":"multiple","stem":"青年要做社会主义核心价值观的积极践行者。对于大学生而言，就是要切实做到（　），使社会主义核心价值观成为一言一行的基本遵循","options":[{"id":"A","text":"勤学"},{"id":"B","text":"修德"},{"id":"C","text":"明辨"},{"id":"D","text":"笃实"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q104","type":"multiple","stem":"社会主义核心价值观以其（　）而居于人类社会的价值制高点，具有强大的道义力量。","options":[{"id":"A","text":"先进性"},{"id":"B","text":"人民性"},{"id":"C","text":"真实性"},{"id":"D","text":"阶级性"}],"answers":["A","B","C"],"points":0.5},{"id":"q105","type":"single","stem":"习近平总书记指出：“家庭是社会的基本细胞，是人生的第一所学校。不论时代发生多大变化，不论生活格局发生多大变化，我们都要重视家庭建设，注重家庭、注重家教、注重家风。”以下符合家庭美德的选项有（　）","options":[{"id":"A","text":"“远亲不如近邻”"},{"id":"B","text":"“君子成人之美”"},{"id":"C","text":"“为善最乐”"},{"id":"D","text":"“博施济众”"}],"answers":["A"],"points":0.5},{"id":"q106","type":"single","stem":"理想作为一种精神现象，是人类社会实践的产物。理想源于现实，又超越现实，在现实中有多种类型。从层次上划分，理想有（　）","options":[{"id":"A","text":"个人理想和社会理想"},{"id":"B","text":"道德理想和政治理想"},{"id":"C","text":"生活理想和职业理想"},{"id":"D","text":"崇高理想和一般理想"}],"answers":["D"],"points":0.5},{"id":"q107","type":"multiple","stem":"爱国主义优良传统源远流长，内涵极为丰富。下列诗句中反映爱国主义优良传统的有（　）","options":[{"id":"A","text":"寄意寒星荃不察，我以我血荐轩辕"},{"id":"B","text":"四万万人齐下泪，不知何处是神州"},{"id":"C","text":"位卑未敢忘忧国，事定犹须待阖棺"},{"id":"D","text":"苟利国家生死以，岂因祸福避趋之"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q108","type":"multiple","stem":"中国特色社会主义进入新时代意味着（　）","options":[{"id":"A","text":"科学社会主义在21世纪的中国焕发出强大生机活力，在世界上高高举起了中国特色社会主义伟大旗帜"},{"id":"B","text":"意味着中国已经建成社会主义现代化强国"},{"id":"C","text":"为世界上既希望加快发展又希望保持自身独立性的国家和民族提供了全新选择，为解决人类问题贡献了中国智慧和中国方案"},{"id":"D","text":"近代以来久经磨难的中华民族迎来了从站起来、富起来到强起来的伟大飞跃"}],"answers":["A","C","D"],"points":0.5},{"id":"q109","type":"single","stem":"法律运行的起始性和关键性环节（　）","options":[{"id":"A","text":"法律制定"},{"id":"B","text":"法律执行"},{"id":"C","text":"法律适用"},{"id":"D","text":"法律遵守"}],"answers":["A"],"points":0.5},{"id":"q110","type":"single","stem":"人生价值的实现，是一个复杂的社会过程。既要有良好的客观条件，还要有不懈的主观努力。实现人生价值的根本途径是（　）","options":[{"id":"A","text":"树立正确的人生观"},{"id":"B","text":"进行创造性的实践活动"},{"id":"C","text":"自觉提高人生修养的境界"},{"id":"D","text":"选择正确的人生价值目标"}],"answers":["B"],"points":0.5},{"id":"q111","type":"single","stem":"爱因斯坦说：“一个人对社会的价值，首先取决于他的感情、思想和行动对增进人类利益有多大作用，而不应看他取得什么。”这意味着在人生价值中（　）","options":[{"id":"A","text":"个人价值就是社会价值"},{"id":"B","text":"社会价值就是个人价值"},{"id":"C","text":"个人对社会的责任和贡献是第一位的"},{"id":"D","text":"社会对个人的尊重和满足是第一位的"}],"answers":["C"],"points":0.5},{"id":"q112","type":"single","stem":"习近平在欧美同学会成立100周年庆祝大会上的讲话中说：“希望广大留学人员继承和发扬留学报国的光荣传统，做爱国主义的坚守者和传播者，秉持‘先天下之忧而忧，后天下之乐而乐’的人生理想，始终把国家富强，民族振兴，人民幸福作为努力志向，自居使个人成功的果实结在爱国主义这棵常青树上。”个人成功的果实之所以应该结在爱国主义这棵常青树上，是因为爱国主义是（　）","options":[{"id":"A","text":"个人实现人生价值的力量源泉"},{"id":"B","text":"个人实现人生价值的直接条件"},{"id":"C","text":"个人成功的根本保障"},{"id":"D","text":"个人成功的决定性因素"}],"answers":["A"],"points":0.5},{"id":"q113","type":"multiple","stem":"下列关于道德的社会作用的表述正确的有（　）","options":[{"id":"A","text":"道德为经济基础的形成、巩固和发展服务，是一种重要的精神力量"},{"id":"B","text":"在阶级社会中，道德是调节阶级矛盾和对立阶级之间开展阶级斗争的重要工具"},{"id":"C","text":"道德是提高人的精神境界、促进人的自我完善、推动人的全面发展的内在动力"},{"id":"D","text":"道德通过调整人们之间的关系维护社会秩序和稳定"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q114","type":"multiple","stem":"中国特色社会主义法治道路的一个鲜明特点，就是坚持依法治国和以德治国相结合。法治和德治，是治国理政不可或缺的两种方式。这是因为法治和德治（　）","options":[{"id":"A","text":"发挥作用方式不同"},{"id":"B","text":"调整范围不同"},{"id":"C","text":"所处地位不同"},{"id":"D","text":"实现途径不同"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q115","type":"single","stem":"法律区别于道德规范、宗教规范、风俗习惯等其他社会规范首要在于（　）","options":[{"id":"A","text":"法律是统治阶级意志的体现"},{"id":"B","text":"法律是由国家创制和实施的行为规范"},{"id":"C","text":"法律由社会物质生活条件决定"},{"id":"D","text":"法律是历史发展规律和自然规律的反映"}],"answers":["B"],"points":0.5},{"id":"q116","type":"multiple","stem":"关于社会主义核心价值观与社会主义核心价值体系之间的关系，说法正确的是（　）","options":[{"id":"A","text":"二者紧密联系、互为依存、相辅相成"},{"id":"B","text":"社会主义核心价值体系体现了社会主义核心价值观的丰富内涵和根本性质"},{"id":"C","text":"社会主义核心价值观是社会主义核心价值体系的高度凝练和集中表达"},{"id":"D","text":"二者具有内在的一致性，都体现了社会主义意识形态的本质要求"}],"answers":["A","C","D"],"points":0.5},{"id":"q117","type":"multiple","stem":"2020年我国颁布的民法典具有鲜明道德导向。如第7条“民事主体从事民事活动，应当遵循诚信原则，秉持诚实，恪守承诺。”第8条“民事主体从事民事活动，不得违反法律，不得违背公序良俗。”第184条“因自愿实施紧急救助行为造成受助人损害的，救助人不承担民事责任。”法律对道德的导向主要表现为（　）","options":[{"id":"A","text":"法律助推个人品德养成"},{"id":"B","text":"法律决定道德传承的效果"},{"id":"C","text":"法律助推社会公德水平提升"},{"id":"D","text":"法律为弘扬美德提供保障"}],"answers":["A","C","D"],"points":0.5},{"id":"q118","type":"single","stem":"道德和法律是维护社会秩序的两种重要手段。下列关于二者关系的说法中，正确的是（　）","options":[{"id":"A","text":"法律是道德形成的基础，能够为道德规范的制定提供依据"},{"id":"B","text":"凡是道德所反对和谴责的行为，必定是法律所制裁的行为"},{"id":"C","text":"法律的调节更具有广泛性，能够渗透到道德不能调节的领域"},{"id":"D","text":"凡是法律所禁止和制裁的行为，通常也是道德所反对和谴责的行为"}],"answers":["D"],"points":0.5},{"id":"q119","type":"single","stem":"建设中国特色社会主义法治体系，就是在中国共产党领导下，坚持中国特色社会主义制度，贯彻中国特色社会主义法治理论，形成完备的法律规范体系、高效的法治实施体系、严密的法治监督体系、有力的法治保障体系，形成完善的党内法规体系。其中，建设中国特色社会主义法治体系的重点是建设（　）","options":[{"id":"A","text":"完备的法律规范体系"},{"id":"B","text":"高效的法治实施体系"},{"id":"C","text":"有力的法治保障体系"},{"id":"D","text":"严密的法治监督体系"}],"answers":["B"],"points":0.5},{"id":"q120","type":"multiple","stem":"近年来，一些地方政府出于社会利益考虑，准备在某些地点设立垃圾场、核电厂、殡仪馆等设施，这往往引起当地居民或单位的不满，滋生“不要建在我家后院”的心理。“邻避效应”涉及个人与社会的关系问题。个人与社会的关系，最根本的是个人利益与社会利益的关系。社会利益是（　）","options":[{"id":"A","text":"社会发展的根本目标"},{"id":"B","text":"作为社会成员的个人的根本利益和长远利益的体现"},{"id":"C","text":"个人利益得以实现的前提和基础"},{"id":"D","text":"所有人利益的有机统一"}],"answers":["B","C","D"],"points":0.5},{"id":"q121","type":"single","stem":"人生目的是人在人生实践中关于自身行为的根本指向和人生追求，它所认识和回答的根本问题是（　）","options":[{"id":"A","text":"人为什么活着"},{"id":"B","text":"人如何对待生活"},{"id":"C","text":"怎样对待人生境遇"},{"id":"D","text":"怎样选择人生道路"}],"answers":["A"],"points":0.5},{"id":"q122","type":"single","stem":"（　）是社会主义道德的原则","options":[{"id":"A","text":"爱国主义"},{"id":"B","text":"集体主义"},{"id":"C","text":"为人民服务"},{"id":"D","text":"遵纪守法"}],"answers":["B"],"points":0.5},{"id":"q123","type":"single","stem":"人民当家作主的社会主义制度，为社会主义核心价值观的真正实现奠定了根本的制度前提和制度保障，使得自由、民主、公正等价值观“不是装饰品，不是用来做摆设的，而是要用来解决人民要解决的问题的”。这体现的是社会主义核心价值观具有的（　）","options":[{"id":"A","text":"先进性"},{"id":"B","text":"人民性"},{"id":"C","text":"普适性"},{"id":"D","text":"真实性"}],"answers":["D"],"points":0.5},{"id":"q124","type":"single","stem":"爱因斯坦曾经说过，“大多数人都以为是才智成就了科学家，他们错了，是品格”。下列名言与这段话含义一致的是（　）","options":[{"id":"A","text":"道虽迩，不行不至;事虽小，不为不成"},{"id":"B","text":"才者，德之资也;德者，才之帅也"},{"id":"C","text":"不学礼，无以立"},{"id":"D","text":"是非之心，智也"}],"answers":["B"],"points":0.5},{"id":"q125","type":"multiple","stem":"人身自由是人们一切行动和生活的前提条件。人身自由是指（　）","options":[{"id":"A","text":"人的身体不受拘束"},{"id":"B","text":"人的行动自由"},{"id":"C","text":"人身自由不受非法限制和剥夺"},{"id":"D","text":"公民居住、生活、休息的场所不受非法侵入或搜查的权利"}],"answers":["A","B","C"],"points":0.5},{"id":"q126","type":"single","stem":"人生观是人们关于人生目的、人生态度、人生价值等问题的总观点和总看法。对人的认识，核心在于认识（　）","options":[{"id":"A","text":"人的本质"},{"id":"B","text":"人的属性"},{"id":"C","text":"人的利益关系"},{"id":"D","text":"人的阶级关系"}],"answers":["A"],"points":0.5},{"id":"q127","type":"single","stem":"根据我国宪法、立法法等法律的规定，（　）有权根据宪法和法律制定行政法规。","options":[{"id":"A","text":"全国人大及其常委会"},{"id":"B","text":"国务院"},{"id":"C","text":"中央及地方各级的立法机关"},{"id":"D","text":"中央军委"}],"answers":["B"],"points":0.5},{"id":"q128","type":"single","stem":"在伦敦海格特公墓的马克思墓碑上，镌刻着马克思的一句名言：“哲学家们只是用不同的方式解释世界，问题在于改变世界”，这鲜明地表明（　）","options":[{"id":"A","text":"马克思主义是科学的理论"},{"id":"B","text":"马克思主义是人民的理论"},{"id":"C","text":"马克思主义是实践的理论"},{"id":"D","text":"马克思主义是不断发展的开放的理论"}],"answers":["C"],"points":0.5},{"id":"q129","type":"multiple","stem":"1763年，老威廉·皮特在《论英国人个人居家安全的权利》的演讲中说：“即使最穷的人，他在小屋里也能够对抗国王的权威。屋子可能很破旧，屋顶可能摇摇欲坠；风可以吹进这所房子，雨可以淋进这所房子，但是国王不能踏进这所房子，他的千军万马也不敢跨过这件破房子的门槛。”这段话后来被浓缩成“风能进，雨能进，国王不能进”。这凸显了权力和权利的关系是（　）","options":[{"id":"A","text":"权力应当以权利为界限"},{"id":"B","text":"权力决定权利"},{"id":"C","text":"权力优先于权利"},{"id":"D","text":"权力必须受到权利的制约"}],"answers":["A","D"],"points":0.5},{"id":"q130","type":"multiple","stem":"2019年10月，中共中央、国务院印发的《新时代公民道德建设实施纲要》是在中国特色社会主义进入新时代的背景下，推动我国精神文明建设再上新高度，为实现中华民族伟大复兴中国梦凝心聚魂的指导性文件。新时代公民道德建设的重点任务是（　）","options":[{"id":"A","text":"传承中华传统美德"},{"id":"B","text":"培育和践行社会主义核心价值观"},{"id":"C","text":"筑牢理想信念之基"},{"id":"D","text":"弘扬民族精神和时代精神"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q131","type":"multiple","stem":"在我国，公民未能依法履行义务，根据情节轻重，应当承担相应的法律责任。具体的法律责任主要包括（　）","options":[{"id":"A","text":"违宪责任"},{"id":"B","text":"刑事责任"},{"id":"C","text":"民事责任"},{"id":"D","text":"行政责任"}],"answers":["B","C","D"],"points":0.5},{"id":"q132","type":"single","stem":"《民法典》规定任何组织或者个人不得以刺探、侵扰、泄露、公开等方式侵害他人的隐私权，隐私权属于（　）","options":[{"id":"A","text":"生命健康权"},{"id":"B","text":"民主管理权"},{"id":"C","text":"人格尊严权"},{"id":"D","text":"通信自由权"}],"answers":["C"],"points":0.5},{"id":"q133","type":"multiple","stem":"习近平法治思想是全面依法治国的根本遵循和行动指南。2020年11月，习近平在中央全面依法治国工作会议上，用“十一个坚持”对全面依法治国进行了系统阐释、部署，从全面依法治国的政治方向、战略地位、工作布局、主要任务、重大关系、重要保障等方面提出了一系列新理念新观点新论断。其中关于全面依法治国政治方向的是（　）","options":[{"id":"A","text":"坚持党对全面依法治国的领导"},{"id":"B","text":"坚持以人民为中心"},{"id":"C","text":"坚持中国特色社会主义法治道路"},{"id":"D","text":"坚持统筹推进国内法治和涉外法治"}],"answers":["A","B","C"],"points":0.5},{"id":"q134","type":"single","stem":"（　　）是中国特色社会主义最本质的特征。","options":[{"id":"A","text":"马克思主义指导思想"},{"id":"B","text":"中国共产党的领导"},{"id":"C","text":"社会主义核心价值观"},{"id":"D","text":"中华民族伟大复兴"}],"answers":["B"],"points":0.5},{"id":"q135","type":"multiple","stem":"关于中国梦，下列说法正确的是（　）","options":[{"id":"A","text":"中国梦是实现国家富强、民族振兴、人民幸福的美好梦想"},{"id":"B","text":"中国梦是国家的、民族的，也是每一个中国人的梦想"},{"id":"C","text":"中国梦是历史的、现实的，也是未来的"},{"id":"D","text":"中国梦与美国梦在本质上是共同的"}],"answers":["A","B","C"],"points":0.5},{"id":"q136","type":"single","stem":"以下关于理想、幻想、空想的表述正确的是（　）","options":[{"id":"A","text":"理想是个人对幻想空想的改进"},{"id":"B","text":"理想源于实践具有实现可能，是对未来的向往和追求"},{"id":"C","text":"理想是永恒的，幻想和空想可以随时间的变化而变化"},{"id":"D","text":"知识渊博的人具有崇高的理想，而空想幻想则源于无知"}],"answers":["B"],"points":0.5},{"id":"q137","type":"single","stem":"我国宪法第五十二条规定，“中华人民共和国的公民有维护国家统一和全国各民族团结的义务”。第五十四条规定，公民有“维护祖国安全、荣誉和利益的义务，不得有危害祖国安全、荣誉和利益的行为”。这说明，爱国主义是调整个人与祖国之间关系的（　　）","options":[{"id":"A","text":"政治原则"},{"id":"B","text":"道德要求"},{"id":"C","text":"法律规范"},{"id":"D","text":"民族精神"}],"answers":["C"],"points":0.5},{"id":"q138","type":"single","stem":"中国特色社会主义进入新时代，我国社会的主要矛盾是（　）","options":[{"id":"A","text":"生产关系与生产力、上层建筑与经济基础之间的矛盾"},{"id":"B","text":"人民日益增长的物质文化需要同落后的社会生产之间的矛盾"},{"id":"C","text":"无产阶级与资产阶级之间的矛盾"},{"id":"D","text":"人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾"}],"answers":["D"],"points":0.5},{"id":"q139","type":"single","stem":"中华民族在5000多年的历史进程中不仅创造出光辉灿烂、享誉世界的中华文明，也塑造出中华民族独特的精神气质和精神品格，形成了崇尚精神的优秀传统。中国古人所说的“不义而富且贵，于我如浮云”“一箪食，一瓢饮，在陋巷，人不堪其忧，回也不改其乐”这两句话，表现的是中华民族崇尚精神的优秀传统中的（　）","options":[{"id":"A","text":"对理想的不懈追求"},{"id":"B","text":"对品格养成的重视"},{"id":"C","text":"注重以和为贵"},{"id":"D","text":"对物质生活与精神生活相互关系的独到理解"}],"answers":["D"],"points":0.5},{"id":"q140","type":"multiple","stem":"“100-1=0”。“一个错案的负面影响足以摧毁99个公正裁判积累起来的良好形象。执法司法中万分之一的失误，对当事人就是百分之百的伤害。”党的二十大报告指出，要严格公正司法，深化司法体制综合配套改革，全面准确落实司法责任制，加快建设公正高效权威的社会主义司法制度，努力让人民群众在每一个司法案件中感受到公平正义。公正是（　　）","options":[{"id":"A","text":"法治的生命线"},{"id":"B","text":"司法活动最高的价值追求"},{"id":"C","text":"法治的龙头环节"},{"id":"D","text":"法治社会的基础工程"}],"answers":["A","B"],"points":0.5},{"id":"q141","type":"single","stem":"坚持总体国家安全观，应该以（　）为基础","options":[{"id":"A","text":"人民安全"},{"id":"B","text":"政治安全"},{"id":"C","text":"经济安全"},{"id":"D","text":"国防安全"}],"answers":["C"],"points":0.5},{"id":"q142","type":"single","stem":"道德赖以产生的客观条件是（　）","options":[{"id":"A","text":"生产实践"},{"id":"B","text":"社会关系"},{"id":"C","text":"人的自我意识"},{"id":"D","text":"人类的自我进化"}],"answers":["B"],"points":0.5},{"id":"q143","type":"single","stem":"公民道德建设对提高人民思想觉悟、道德水准、文明素养，提高全社会文明程度具有至关重要的作用。适应新时代新要求，党中央根据变化了的形势和公民道德建设的新需要，于2019年颁布了《新时代公民道德建设实施纲要》，明确强调新时代公民道德建设的着力点是（　）","options":[{"id":"A","text":"弘扬民族精神和时代精神"},{"id":"B","text":"推动理想信念教育常态化制度化"},{"id":"C","text":"推进社会公德、职业道德、家庭美德、个人品德建设"},{"id":"D","text":"传承孝老爱亲、扶危济困、见义勇为等中华美德"}],"answers":["C"],"points":0.5},{"id":"q144","type":"multiple","stem":"法治建设为思想道德建设提供制度支撑和法律保障，体现在（　）","options":[{"id":"A","text":"法治建设通过对思想道德的基本原则予以确认，为思想道德建设提供国家强制力保障"},{"id":"B","text":"科学立法和民主立法，可以将思想道德有机融入法律体系，让法治成为良法善治"},{"id":"C","text":"严格执法和公正司法，使思想道德要求在实践中得到切实遵循"},{"id":"D","text":"全民普法和全民守法，有助于提高人们信守法律的思想道德水平"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q145","type":"multiple","stem":"信念和信仰的关系是（　）","options":[{"id":"A","text":"信念是信仰的最高表现形式"},{"id":"B","text":"信念和信仰都是人的精神支柱"},{"id":"C","text":"非科学信念不属于信仰，科学信念属于信仰"},{"id":"D","text":"信仰属于信念，是信念的一部分"}],"answers":["B","D"],"points":0.5},{"id":"q146","type":"multiple","stem":"马克思指出：“没有无义务的权利，也没有无权利的义务”。正确理解法律权利与法律义务的关系，是培养法治思维的前提条件。法律权利与法律义务的关系是（　）","options":[{"id":"A","text":"法律义务离开法律权利仍有履行的价值"},{"id":"B","text":"所有法律权利和法律义务都具有复合性关系"},{"id":"C","text":"法律权利的实现必须以相应法律义务的履行为条件"},{"id":"D","text":"法律权利的存在和发展都必须以法律义务的存在和发展为条件"}],"answers":["C","D"],"points":0.5},{"id":"q147","type":"single","stem":"法律作为上层建筑的重要组成部分，不是凭空产生的，也不是永恒存在的，是由一定的社会物质生活条件所决定的。决定法律本质、内容和发展方向的根本因素是（　）","options":[{"id":"A","text":"地理环境"},{"id":"B","text":"物质资料的生产方式"},{"id":"C","text":"人口素质"},{"id":"D","text":"统治阶级的意志"}],"answers":["B"],"points":0.5},{"id":"q148","type":"multiple","stem":"法律至上是指在国家或社会的所有规范中，法律是地位最高、效力最广、强制力最大的规范。法律至上具体表现为（　）","options":[{"id":"A","text":"普遍适用"},{"id":"B","text":"适当适用"},{"id":"C","text":"优先适用"},{"id":"D","text":"不可违反"}],"answers":["A","C","D"],"points":0.5},{"id":"q149","type":"multiple","stem":"世界观与人生观的关系包括（　　）","options":[{"id":"A","text":"正确的世界观是正确的人生观的基础"},{"id":"B","text":"人生观决定世界观"},{"id":"C","text":"人生观对世界观的巩固、发展和变化起着重要的作用"},{"id":"D","text":"二者紧密联系在一起"}],"answers":["A","C","D"],"points":0.5},{"id":"q150","type":"multiple","stem":"法治思维的要义是把对法治的尊崇、对法律的敬畏转化成思维方式和行为方式。法治思维内容十分丰富，其中之一是法律至上。法律至上表现为（　）","options":[{"id":"A","text":"法律必须遵守，违反法律要受到惩罚"},{"id":"B","text":"按照法律的逻辑来解决一切社会问题"},{"id":"C","text":"法律在本国主权范围内对所有人具有普遍的约束力"},{"id":"D","text":"当同一项社会关系同时受到多种社会规范的调整而多种社会规范又相互矛盾时，要优先考虑法律规范的适用"}],"answers":["A","C","D"],"points":0.5},{"id":"q151","type":"multiple","stem":"有人质疑岳飞抗金是爱国的。主要理由是：岳飞不是抗击英帝国主义或日寇，而是抗金，而金也在今日中国范围内，同属中华民族，岳飞抗金不过是中国人内战。正确看待此类问题，应该认识到（　）","options":[{"id":"A","text":"爱国主义是历史的、具体的"},{"id":"B","text":"认识历史发展过程中的爱国主义，应将其放到历史发展的链条中，依据当时的具体条件去进行评价"},{"id":"C","text":"充分肯定历史上的爱国人物、爱国情感、爱国思想和爱国行为"},{"id":"D","text":"要看到历史上的爱国人物、爱国情感、爱国思想和爱国行为的历史局限性"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q152","type":"multiple","stem":"《中华人民共和国爱国主义教育法》由中华人民共和国第十四届全国人民代表大会常务委员会第六次会议于2023年10月24日通过，自2024年1月1日起施行。这是新时代加强爱国主义教育，传承和弘扬爱国主义精神，实现中华民族伟大复兴中国梦的必然要求。下列关于爱国主义教育法表述正确的有（　）","options":[{"id":"A","text":"爱国主义教育法是社会主义核心价值观入法的具体体现"},{"id":"B","text":"爱国主义教育法有利于维护国家统一和民族团结"},{"id":"C","text":"爱国主义教育法是惩治危害国家安全、荣誉和利益行为的法律武器"},{"id":"D","text":"爱国主义教育法为加强新时代爱国主义教育提供了法治保障"}],"answers":["A","B","D"],"points":0.5},{"id":"q153","type":"single","stem":"中国革命道德萌芽于（　）前后，发端于中国共产党成立以后蓬勃发展的伟大工人运动和农民运动，经过土地革命战争、抗日战争、解放战争以及社会主义革命、建设、改革的长期发展，逐渐形成并不断发扬光大。","options":[{"id":"A","text":"义和团运动"},{"id":"B","text":"太平天国运动"},{"id":"C","text":"五四运动"},{"id":"D","text":"一二九运动"}],"answers":["C"],"points":0.5},{"id":"q154","type":"single","stem":"个体的人生活动不仅具有满足自我需要的价值属性，还必然包含着满足社会需要的价值属性。个人的需要能不能从社会中得到满足没，在多大程度上得到满足，取决于他的（　）","options":[{"id":"A","text":"社会影响"},{"id":"B","text":"社会价值"},{"id":"C","text":"社会地位"},{"id":"D","text":"社会理想"}],"answers":["B"],"points":0.5},{"id":"q155","type":"single","stem":"钱学森曾经说过：“我作为一名中国的科技工作者，活着的目的就是为人民服务，如果人民最后对我的一生所作的工作表示满意的话，那才是最高的奖赏。”这说明评价人生价值的根本尺度是（　）","options":[{"id":"A","text":"个体在社会中的地位"},{"id":"B","text":"个体在社会中的影响"},{"id":"C","text":"个体对社会和他人的生存和发展的贡献"},{"id":"D","text":"个体从社会获得的满足程度"}],"answers":["C"],"points":0.5},{"id":"q156","type":"single","stem":"法治思维与人治思维的分水岭在于（　　）","options":[{"id":"A","text":"有没有法律或者法律的多寡与好坏"},{"id":"B","text":"最高的权威究竟是法律还是个人"},{"id":"C","text":"是否强调集思广益"},{"id":"D","text":"是否注重领导人的个人魅力、德行和才智"}],"answers":["B"],"points":0.5},{"id":"q157","type":"single","stem":"国家竞争力的核心是（　　）","options":[{"id":"A","text":"理论创新能力"},{"id":"B","text":"制度创新能力"},{"id":"C","text":"科技创新能力"},{"id":"D","text":"文化创新能力"}],"answers":["C"],"points":0.5},{"id":"q158","type":"single","stem":"理想是（　）","options":[{"id":"A","text":"与生活愿望相结合并指向未来的想象"},{"id":"B","text":"缺乏客观根据的随心所欲的对未来的想象"},{"id":"C","text":"在实践中形成的、有实现可能性的、对未来社会和自身发展目标的向往与追求"},{"id":"D","text":"与现实有很大差距，毫无实现可能的种种想象"}],"answers":["C"],"points":0.5},{"id":"q159","type":"single","stem":"中国是全国各族人民共同缔造的统一的多民族国家。中国上下五千年的历史，就是一个统一的多民族国家形成和不断发展的历史。对中华民族形成起决定作用的是（　）","options":[{"id":"A","text":"对种族和血缘的认同"},{"id":"B","text":"对中华民族共同体的认同"},{"id":"C","text":"对宗教信仰的认同"},{"id":"D","text":"对共同生活地域的认同"}],"answers":["B"],"points":0.5},{"id":"q160","type":"single","stem":"中华民族精神的核心是（　　）","options":[{"id":"A","text":"勤劳勇敢"},{"id":"B","text":"自强不息"},{"id":"C","text":"改革创新"},{"id":"D","text":"爱国主义"}],"answers":["D"],"points":0.5},{"id":"q161","type":"multiple","stem":"有位科学家曾说过：“法律必须被信仰，否则等于形同虚设。”这句话表明一个人只有从内心深处真正认同、信任和信仰法律，才会自觉维护法律的权威，由此可得（　　）","options":[{"id":"A","text":"法律的内在说服力是法律权威的内在基础"},{"id":"B","text":"法律权威不可能完全建立在外在强制力的基础之上"},{"id":"C","text":"法律信仰与宗教信仰没有本质的区别"},{"id":"D","text":"法律信仰是法律制定和执行的根本依据"}],"answers":["A","B"],"points":0.5},{"id":"q162","type":"single","stem":"任何人不论权力大小、职务高低，只要有违法犯罪行为，就要受到法律制裁。这句话突出了法的（　）","options":[{"id":"A","text":"普遍适用"},{"id":"B","text":"优先适用"},{"id":"C","text":"不可违反"},{"id":"D","text":"权力制约"}],"answers":["C"],"points":0.5},{"id":"q163","type":"single","stem":"（　　）常常被称为国家和民族的“胎记”，是一个民族得以延续的“精神基因”，是培养民族心理、民族个性、民族精神的“摇篮”，是民族凝聚力的重要基础。","options":[{"id":"A","text":"爱国主义"},{"id":"B","text":"儒家思想"},{"id":"C","text":"文化传统"},{"id":"D","text":"集体主义"}],"answers":["C"],"points":0.5},{"id":"q164","type":"multiple","stem":"一般来讲，公平正义主要包括（　）","options":[{"id":"A","text":"权力公平"},{"id":"B","text":"规则公平"},{"id":"C","text":"机会公平"},{"id":"D","text":"救济公平"}],"answers":["B","C","D"],"points":0.5},{"id":"q165","type":"multiple","stem":"下列既属于我国宪法和法律规定的公民权利，又属于宪法和法律规定的公民义务的有（　）","options":[{"id":"A","text":"劳动"},{"id":"B","text":"选举"},{"id":"C","text":"受教育"},{"id":"D","text":"服兵役"}],"answers":["A","C"],"points":0.5},{"id":"q166","type":"single","stem":"检验一个人对祖国忠诚程度的试金石是（　）","options":[{"id":"A","text":"履行对国家义务的积极程度"},{"id":"B","text":"对祖国大好河山的依恋程度"},{"id":"C","text":"对祖国灿烂文化的接受程度"},{"id":"D","text":"对人民群众感情的深厚程度"}],"answers":["D"],"points":0.5},{"id":"q167","type":"multiple","stem":"我国宪法规定了公民享有政治权利、人身权利、财产权利、社会经济权利、宗教信仰及文化权利等。其中，公民的人身权利包括（　）","options":[{"id":"A","text":"生命健康权"},{"id":"B","text":"人身自由权和人格尊严权"},{"id":"C","text":"言论自由权"},{"id":"D","text":"住宅安全权和通信自由权"}],"answers":["A","B","D"],"points":0.5},{"id":"q168","type":"multiple","stem":"我们之所以要确立马克思主义的科学信仰，是因为（　）","options":[{"id":"A","text":"马克思主义体现了科学性和革命性的统一"},{"id":"B","text":"马克思主义具有鲜明的实践品格"},{"id":"C","text":"马克思主义具有持久生命力"},{"id":"D","text":"马克思主义穷尽了世间一切真理"}],"answers":["A","B","C"],"points":0.5},{"id":"q169","type":"multiple","stem":"社会主义道德是崭新类型的道德，与以往的社会道德形态相比，社会主义道德具有显著的先进性特征。先进性主要体现在（　）","options":[{"id":"A","text":"它是对人类优秀道德资源的批判继承和创新发展"},{"id":"B","text":"它克服了以往阶级社会道德的片面性和局限性"},{"id":"C","text":"它是调节社会一切行为规范的准则"},{"id":"D","text":"它是社会主义经济基础的反映"}],"answers":["A","B","D"],"points":0.5},{"id":"q170","type":"multiple","stem":"大力弘扬新时代爱国主义，必须（　　）","options":[{"id":"A","text":"坚持爱国爱党爱社会主义相统一"},{"id":"B","text":"维护祖国统一和民族团结"},{"id":"C","text":"尊重和传承中华民族历史文化"},{"id":"D","text":"坚持立足中国又面向世界"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q171","type":"single","stem":"我国现行宪法至今共修改了（　）次","options":[{"id":"A","text":"3"},{"id":"B","text":"4"},{"id":"C","text":"5"},{"id":"D","text":"6"}],"answers":["C"],"points":0.5},{"id":"q172","type":"multiple","stem":"马克思曾经说过：“每个人是手段的同时又是目的，而且只有成为他人的手段才能达到自己的目的，并且只有达到自己的目的才能成为他人的手段，——这种相互关联是一个必然的事实”。对这句话的理解，正确的是（　　）","options":[{"id":"A","text":"个人既不单纯是社会和他人的手段，也不单纯就是目的"},{"id":"B","text":"人生的自我价值是个体生存和发展的前提和必要条件"},{"id":"C","text":"人生的社会价值是实现人生自我价值的基础，没有社会价值，人生的自我价值就无法存在"},{"id":"D","text":"一个人的需要能不能从社会中得到满足，在多大程度上得到满足，取决于他的社会价值"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q173","type":"multiple","stem":"爱国主义的丰富性和生命力，是通过它的（　）来表现的","options":[{"id":"A","text":"历史性"},{"id":"B","text":"抽象性"},{"id":"C","text":"阶级性"},{"id":"D","text":"现实性"}],"answers":["A","D"],"points":0.5},{"id":"q174","type":"multiple","stem":"社会主义核心价值观的基本内容是富强、民主、文明、和谐，自由、平等、公正、法治，爱国、敬业、诚信、友善。自由、平等、公正、法治回答了建设什么样的社会的重大问题，与实现国家治理体系和治理能力现代化的要求相契合，揭示了社会主义社会发展的价值取向。以下选项内容正确的有（　）","options":[{"id":"A","text":"自由是社会活力之源，是社会主义的价值理想"},{"id":"B","text":"平等是人类追求的普世价值"},{"id":"C","text":"公正是人类社会进步的标尺，是社会主义制度的本质要求"},{"id":"D","text":"法治是人类政治文明的重要成果，是现代社会的主要特征"}],"answers":["A","C","D"],"points":0.5},{"id":"q175","type":"single","stem":"（　）是指道德通过评价等方式，指导和纠正人们的行为和实践活动，协调社会关系和人际关系的功效与能力。","options":[{"id":"A","text":"道德的认识功能"},{"id":"B","text":"道德的调节功能"},{"id":"C","text":"道德的规范功能"},{"id":"D","text":"道德的导向功能"}],"answers":["B"],"points":0.5},{"id":"q176","type":"single","stem":"道德修养是一个循序渐进的过程，古人云：“不积跬步，无以至千里；不积小流，无以成江海。”下列名言中与这段话在含义上近似的是（　）","options":[{"id":"A","text":"仁远乎哉？我欲仁，斯仁至矣"},{"id":"B","text":"勿以善小而不为，勿以恶小而为之"},{"id":"C","text":"君子求诸己，小人求诸人"},{"id":"D","text":"有能一日用其力于仁矣乎？我未见力不足者"}],"answers":["B"],"points":0.5},{"id":"q177","type":"multiple","stem":"社会主义核心价值体系的基本内容是（　）","options":[{"id":"A","text":"马克思主义指导思想"},{"id":"B","text":"中国特色社会主义共同理想"},{"id":"C","text":"以爱国主义为核心的民族精神和以改革创新为核心的时代精神"},{"id":"D","text":"社会主义荣辱观"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q178","type":"multiple","stem":"法律是成文的道德，道德是内心的法律，法律和道德都具有规范社会行为、维护社会秩序的作用。以下既属于道德规范又是法律规范的是（　）","options":[{"id":"A","text":"爱国主义"},{"id":"B","text":"诚实守信"},{"id":"C","text":"尊重他人权利"},{"id":"D","text":"男女平等"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q179","type":"single","stem":"习近平在纪念五四运动100周年大会上的讲话指出，“爱国主义是我们民族精神的核心，是中华民族团结奋斗、自强不息的精神纽带”。“对于每一个中国人来说，爱国是本分，也是职责，是心之所系，情之所归。”“对于新时代中国青年来说，热爱祖国是立身之本，成才之基。”当代中国爱国主义的本质是（　）","options":[{"id":"A","text":"对民族、文化的归属感、认同感的统一"},{"id":"B","text":"维护社会和谐和民族平等的统一"},{"id":"C","text":"坚持爱国、爱党和爱社会主义的高度统一"},{"id":"D","text":"坚持立足民族和面向世界的统一"}],"answers":["C"],"points":0.5},{"id":"q180","type":"single","stem":"现阶段我国各族人民建设中国特色社会主义的共同理想和我们党建立共产主义社会的最高理想，属于人生理想中（　）的内容","options":[{"id":"A","text":"生活理想"},{"id":"B","text":"职业理想"},{"id":"C","text":"道德理想"},{"id":"D","text":"政治理想"}],"answers":["D"],"points":0.5},{"id":"q181","type":"multiple","stem":"爱国主义体现了人民群众对自己祖国的深厚感情，反映了个人对祖国的依存关系，是人们对自己故土家园、民族和文化的归属感、认同感、尊严感与荣誉感的统一。在我国，爱国主义（　）","options":[{"id":"A","text":"既是道德要求，又是法律规范"},{"id":"B","text":"既继承了优良传统，又具有时代特征"},{"id":"C","text":"体现了爱国主义与爱社会主义的一致性"},{"id":"D","text":"体现了爱国主义与拥护祖国统一的一致性"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q182","type":"multiple","stem":"人类道德进步的主要表现是（　）","options":[{"id":"A","text":"道德在社会生活中所起的作用越来越重要"},{"id":"B","text":"道德对于促进社会和谐与人的全面自由发展的作用越来越突出"},{"id":"C","text":"道德调控的范围不断扩大，调控的手段或方式不断丰富，更加科学合理"},{"id":"D","text":"道德的发展和进步成为衡量社会文明程度的重要尺度"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q183","type":"single","stem":"习近平总书记在《关于〈中共中央关于全面推进依法治国若干重大问题的决定〉的说明》中引用英国哲学家培根的一段话：“一次不公正的审判，其恶果甚至超过十次犯罪。因为犯罪虽是无视法律——好比污染了水流，而不公正的审判则毁坏法律——好比污染了水源。”这说明公正司法的重要性（　）","options":[{"id":"A","text":"维护社会公平正义的决定因素"},{"id":"B","text":"社会公正的最终目标"},{"id":"C","text":"维护社会公平正义的最后一道防线"},{"id":"D","text":"社会公正的唯一标准"}],"answers":["C"],"points":0.5},{"id":"q184","type":"single","stem":"（　）创造了人和人类社会，是人类道德起源的第一个历史前提。","options":[{"id":"A","text":"劳动"},{"id":"B","text":"自然"},{"id":"C","text":"宗教"},{"id":"D","text":"合作"}],"answers":["A"],"points":0.5},{"id":"q185","type":"single","stem":"“人的本质不是单个人所固有的抽象物，在其现实性上，它是一切社会关系的总和。”这句话说明（　）","options":[{"id":"A","text":"自然属性是人的本质属性"},{"id":"B","text":"社会属性是人的本质属性"},{"id":"C","text":"自然属性和社会属性都是人的本质属性"},{"id":"D","text":"自然属性和社会属性都不是人的本质属性"}],"answers":["B"],"points":0.5},{"id":"q186","type":"multiple","stem":"爱国主义是人们对自己故土家园、民族和文化的（　）的统一","options":[{"id":"A","text":"归属感"},{"id":"B","text":"认同感"},{"id":"C","text":"尊严感"},{"id":"D","text":"荣誉感"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q187","type":"single","stem":"东汉安帝时，昌邑县令王密为感谢杨震的提挈之恩，夜里怀金十斤馈赠，被杨震拒绝。王密说：“暮夜无知者。”杨震答道：“天知，神知，我知，子知。何谓无知！”王密听后“愧而出”。个人加强道德修养，应借鉴历史上思想家们所提出的各种积极有效的道德修养方法，并结合当今社会发展的需要和当代人道德修养的实践经验，身体力行。这个故事告诉我们，个人加强道德修养，要采取（　　）的方法。","options":[{"id":"A","text":"学思并重"},{"id":"B","text":"省察克治"},{"id":"C","text":"慎独自律"},{"id":"D","text":"积善成德"}],"answers":["C"],"points":0.5},{"id":"q188","type":"single","stem":"孔子强调“己欲立而立人，己欲达而达人”，墨子提出“兼相爱，交相利”，体现的是中华传统美德中（　）的基本精神。","options":[{"id":"A","text":"重视整体利益.强调责任奉献"},{"id":"B","text":"推崇“仁爱”原则，注重以和为贵"},{"id":"C","text":"注重人伦关系，重视道德义务"},{"id":"D","text":"追求精神境界，向往理想人格"}],"answers":["B"],"points":0.5},{"id":"q189","type":"multiple","stem":"应当着力从（　）几个方面端正人生态度","options":[{"id":"A","text":"人生须认真"},{"id":"B","text":"人生当务实"},{"id":"C","text":"人生应乐观"},{"id":"D","text":"人生要进取"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q190","type":"single","stem":"党的十九大提出了“培养担当民族复兴大任的时代新人”的战略要求。大学生应该以（　）为根本要求，成为走在时代前列的奋进者、开拓者、奉献者。","options":[{"id":"A","text":"有本领、有奉献、有奋斗"},{"id":"B","text":"有信念、有梦想、有本领"},{"id":"C","text":"有理想、有信念、有担当"},{"id":"D","text":"有理想、有本领、有担当"}],"answers":["D"],"points":0.5},{"id":"q191","type":"multiple","stem":"道德主要依靠（　）来发挥作用","options":[{"id":"A","text":"社会舆论"},{"id":"B","text":"传统习俗"},{"id":"C","text":"内心信念"},{"id":"D","text":"自我意识"}],"answers":["A","B","C"],"points":0.5},{"id":"q192","type":"single","stem":"走向绞刑架的李大钊，发出了“共产主义在中国必然得到光辉的胜利”的坚贞誓言。面对敌人屠刀的夏明翰，写下“砍头不要紧，只要主义真。杀了夏明翰，还有后来人”的雄壮诗篇。面对敌人6天内9次劝降，瞿秋白作出了“人爱自己的历史，比鸟爱自己的翅膀更厉害，请勿撕破我的历史”的铿锵回答。理想信念是精神之“钙”。信念是认知、情感和意志的有机统一体。信念的特征包括（　　）①超越性②支撑性③执着性④多样性","options":[{"id":"A","text":"①②③"},{"id":"B","text":"①②④"},{"id":"C","text":"②③④"},{"id":"D","text":"①③④"}],"answers":["C"],"points":0.5},{"id":"q193","type":"single","stem":"中华传统美德是中华优秀文化的重要组成部分，其内容博大精深、源远流长。从《诗经》中的“夙夜在公”到《尚书》中的“以公灭私”，从西汉贾谊《治安策》中的“国而忘家，公而忘私”到宋代范仲淹《岳阳楼记》中的“先天下之忧而忧，后天下之乐而乐”，再到清代林则徐的“苟利国家生死以，岂因祸福避趋之”，贯穿其中的传统美德是（　）","options":[{"id":"A","text":"强调知行合一，注重躬行实践"},{"id":"B","text":"推崇“仁爱”原则，注重以和为贵"},{"id":"C","text":"重视整体利益，强调责任奉献"},{"id":"D","text":"提倡人伦价值，重视道德义务"}],"answers":["C"],"points":0.5},{"id":"q194","type":"single","stem":"（　）是人的精神世界的核心，是人精神上的“钙”","options":[{"id":"A","text":"思想道德"},{"id":"B","text":"道德素质"},{"id":"C","text":"理想信念"},{"id":"D","text":"人生价值"}],"answers":["C"],"points":0.5},{"id":"q195","type":"multiple","stem":"林肯说，法律是显露的道德，道德是隐藏的法律。关于道德与法律的关系，下列说法正确的是（　）","options":[{"id":"A","text":"二者互为补充"},{"id":"B","text":"道德与法律发挥作用的方式大体相同"},{"id":"C","text":"法律中包含有道德，道德规范中也具有法律内容"},{"id":"D","text":"法律发挥作用的范围是有限的，道德发挥作用的领域更加广泛"}],"answers":["A","C","D"],"points":0.5},{"id":"q196","type":"single","stem":"中国共产党的精神之源是（　　）","options":[{"id":"A","text":"马克思主义"},{"id":"B","text":"中华优秀传统文化"},{"id":"C","text":"伟大建党精神"},{"id":"D","text":"爱国主义"}],"answers":["C"],"points":0.5},{"id":"q197","type":"multiple","stem":"民族精神是本民族大多数成员所认同的（　）总和","options":[{"id":"A","text":"价值取向"},{"id":"B","text":"思维方式"},{"id":"C","text":"道德规范"},{"id":"D","text":"精神气质"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q198","type":"multiple","stem":"以下各项中，关于法律的含义说法正确的是（　）","options":[{"id":"A","text":"法律是最高统治者意志的体现"},{"id":"B","text":"法律是统治阶级意志的体现"},{"id":"C","text":"法律由一定的社会物质生活条件所决定"},{"id":"D","text":"法律是全体社会成员的共同意志"}],"answers":["B","C"],"points":0.5},{"id":"q199","type":"multiple","stem":"公共生活中个人权利与他人权利发生冲突在所难免，比如学生宿舍里有人看书，有人休息，有人要听音乐……对解决权利冲突要有正确的认识，虽然每个人都有行使个人权利的自由，但也要尊重他人的权利。这是因为（　）","options":[{"id":"A","text":"不尊重他人权利，就有可能丧失自己的权利"},{"id":"B","text":"尊重他人权利既是一项法律义务，也是一项道德义务"},{"id":"C","text":"权利实现的内在动力是人们彼此之间对各自权利的相互尊重"},{"id":"D","text":"尊重他人权利是公民权利意识的重要内容"}],"answers":["A","B","C","D"],"points":0.5},{"id":"q200","type":"multiple","stem":"中华传统美德蕴含着丰富的思想道德资源，对于我们今天的道德建设具有重要价值。习近平总书记指出：“要继承和弘扬我国人民在长期实践中培养和形成的传统美德，坚持马克思主义道德观、坚持社会主义道德观，在去粗取精、去伪存真的基础上，坚持古为今用、推陈出新，努力实现中华传统美德的创造性转化、创新性发展”。中华传统美德的“创造性转化、创新性发展”体现为（　）","options":[{"id":"A","text":"对中华传统美德中具有当代价值的道德精神加以挖掘"},{"id":"B","text":"赋予中华传统美德新的时代内涵"},{"id":"C","text":"用中华传统美德滋养社会主义道德建设"},{"id":"D","text":"形成以中国传统文化为主体的道德体系"}],"answers":["A","B","C"],"points":0.5}];
+
+</script>
+<script>
+/* Personal review notebook: the bank, answers and attempt never leave this browser. */
+(function () {
+  'use strict';
+  const LIMIT = 200;
+  const TYPE = {single:'单选题', multiple:'多选题', truefalse:'判断题'};
+  const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+  const record = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  const str = x => typeof x === 'string' && x.trim().length ? x.trim() : null;
+  const sameSet = (a,b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && new Set(a).size === a.length && new Set(b).size === b.length && a.every(x => b.includes(x));
+  const canon = s => s.normalize('NFC').replace(/\s+/g,' ').trim();
+
+  function cleanQuestion(row) {
+    if (!record(row) || !str(row.id) || !own(TYPE,row.type) || !str(row.stem) || !Array.isArray(row.options) || row.options.length < 2 || (row.type === 'truefalse' && row.options.length !== 2) || !Array.isArray(row.answers)) return null;
+    const options = [], ids = new Set();
+    for (const x of row.options) {
+      if (!record(x) || !str(x.id) || !str(x.text) || ids.has(str(x.id))) return null;
+      ids.add(str(x.id)); options.push({id:str(x.id),text:str(x.text)});
+    }
+    const answers = row.answers.map(str);
+    if (!answers.length || (row.type !== 'multiple' && answers.length !== 1) || new Set(answers).size !== answers.length || !answers.every(x => ids.has(x))) return null;
+    const q = {id:str(row.id),type:row.type,stem:str(row.stem),options,answers};
+    if (Number.isFinite(row.points) && row.points > 0) q.points = row.points;
+    if (str(row.source)) q.source = str(row.source);
+    return q;
+  }
+
+  // Repeated answer records can reorder options or renumber the same question. Compare
+  // semantic option text, not just A/B/C letters. Conflicting official keys are not guessed.
+  function normalizeBank(raw) {
+    const rows = Array.isArray(raw) ? raw : record(raw) && Array.isArray(raw.questions) ? raw.questions : null;
+    if (!rows) return {questions:[],duplicates:0,invalid:1,conflicts:0};
+    const parsed = [], ids = new Map(), badIds = new Set(), groups = new Map(); let invalid = 0, duplicates = 0, conflicts = 0;
+    for (const r of rows) {
+      const q = cleanQuestion(r); if (!q) { invalid++; continue; }
+      const texts = q.options.map(o => canon(o.text));
+      const identity = JSON.stringify([q.type,canon(q.stem),texts.slice().sort()]);
+      // If two options have identical wording, keep the original IDs in the identity.
+      const repeated = new Set(texts).size !== texts.length;
+      const body = repeated ? JSON.stringify([identity,q.options.map(o=>[o.id,canon(o.text)])]) : identity;
+      const key = JSON.stringify(q.options.filter(o=>q.answers.includes(o.id)).map(o=>repeated ? o.id : canon(o.text)).sort());
+      if (ids.has(q.id) && ids.get(q.id) !== body) badIds.add(q.id); else ids.set(q.id,body);
+      parsed.push({q,body,key});
+    }
+    for (const {q,body,key} of parsed) {
+      if (badIds.has(q.id)) { conflicts++; continue; }
+      if (!groups.has(body)) { groups.set(body,{q,key,n:1,bad:false}); continue; }
+      const g = groups.get(body); g.n++;
+      if (g.key !== key) g.bad = true;
+      if (g.q.points !== q.points) delete g.q.points;
+    }
+    const questions = [];
+    for (const g of groups.values()) {
+      if (g.bad) conflicts += g.n;
+      else { questions.push(g.q); duplicates += g.n-1; }
+    }
+    return {questions,duplicates,invalid,conflicts};
+  }
+  function bankVersion(bank) {
+    const data = JSON.stringify(bank); let check = 2166136261;
+    for (let i=0;i<data.length;i++) {check ^= data.charCodeAt(i); check=Math.imul(check,16777619);}
+    return 'v1:'+bank.length+':'+data.length+':'+(check>>>0).toString(36);
+  }
+  function shuffle(bank, rng=Math.random) {
+    const a = bank.slice(); for (let i=a.length-1;i>0;i--) {const j=Math.floor(rng()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;
+  }
+  function createAttempt(bank, version=bankVersion(bank), rng=Math.random) {
+    if (!bank.length) return null;
+    const order = shuffle(bank,rng).slice(0,LIMIT).map(q=>q.id);
+    return {schema:1,version,order,index:0,picks:order.map(()=>[]),locked:order.map(()=>false),submitted:false};
+  }
+  function goodPick(q,ids,draft=false) {
+    if (!Array.isArray(ids) || ids.some(id=>!q.options.some(o=>o.id===id)) || new Set(ids).size!==ids.length) return false;
+    return (draft || ids.length > 0) && (q.type === 'multiple' || ids.length <= 1);
+  }
+  function restoreAttempt(state,bank,version=bankVersion(bank)) {
+    if (!record(state) || state.schema!==1 || !bank.length || state.version!==version || typeof state.submitted!=='boolean' || !Array.isArray(state.order) || !Number.isInteger(state.index) || state.index<0 || state.index>=state.order.length) return null;
+    const n=Math.min(LIMIT,bank.length), lookup=new Map(bank.map(q=>[q.id,q]));
+    if (state.order.length!==n || new Set(state.order).size!==n || !Array.isArray(state.picks) || state.picks.length!==n || !Array.isArray(state.locked) || state.locked.length!==n) return null;
+    for (let i=0;i<n;i++) {
+      const q=lookup.get(state.order[i]), locked=state.locked[i];
+      if (!q || typeof locked!=='boolean' || !goodPick(q,state.picks[i],!locked) || (!locked && q.type!=='multiple' && state.picks[i].length) || (state.submitted && !locked && state.picks[i].length)) return null;
+    }
+    return {schema:1,version,order:state.order.slice(),index:state.index,picks:state.picks.map(x=>x.slice()),locked:state.locked.slice(),submitted:state.submitted};
+  }
+  function choose(a,i,q,id) {
+    if (!a || a.submitted || a.order[i]!==q.id || a.locked[i] || !q.options.some(o=>o.id===id)) return false;
+    if (q.type==='multiple') a.picks[i]=a.picks[i].includes(id) ? a.picks[i].filter(x=>x!==id) : [...a.picks[i],id];
+    else {a.picks[i]=[id]; a.locked[i]=true;} return true;
+  }
+  function confirmMultiple(a,i,q) {
+    if (!a || a.submitted || a.order[i]!==q.id || a.locked[i] || q.type!=='multiple' || !goodPick(q,a.picks[i])) return false;
+    a.locked[i]=true; return true;
+  }
+  function finish(a) {
+    if (!a || a.submitted) return false;
+    a.submitted=true;
+    a.picks=a.picks.map((p,i)=>a.locked[i]?p:[]); // a pending multi-select is not a submitted response
+    return true;
+  }
+  function score(a,bankOrMap) {
+    const all=bankOrMap instanceof Map ? bankOrMap : new Map(bankOrMap.map(q=>[q.id,q]));
+    let correct=0, wrong=0, skipped=0, earned=0,max=0, weighted=true;
+    const details=a.order.map((id,i)=>{
+      const q=all.get(id), status=!a.locked[i] ? 'skipped' : sameSet(a.picks[i],q.answers) ? 'correct' : 'wrong';
+      if (status==='correct') correct++; else if (status==='wrong') wrong++; else skipped++;
+      if (typeof q.points!=='number' || !Number.isFinite(q.points) || q.points<=0) weighted=false;
+      else {max+=q.points; if(status==='correct') earned+=q.points;}
+      return status;
+    });
+    const count=a.order.length, percentage=count?Math.round(correct/count*1000)/10:0;
+    return {count,correct,wrong,skipped,answered:count-skipped,percentage,points:weighted&&count?{earned:Number(earned.toFixed(8)),max:Number(max.toFixed(8))}:null,details};
+  }
+  const api={LIMIT,normalizeBank,bankVersion,shuffle,createAttempt,restoreAttempt,choose,confirmMultiple,finish,sameSet,score};
+  if (typeof module!=='undefined' && module.exports) module.exports=api;
+  if (typeof window==='undefined' || typeof document==='undefined') return;
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot,{once:true}); else boot();
+  function boot() {
+    const app=document.getElementById('app'), live=document.getElementById('live-announcer'); if(!app) return;
+    const PREFIX='sizheng-review:v1:', BANK=PREFIX+'import', SAVE=PREFIX+'attempt';
+    const builtin=normalizeBank(window.QUESTION_BANK == null ? [] : window.QUESTION_BANK);
+    let bank=[], lookup=new Map(), version='', attempt=null, imported=false, page='home', navOpen=false, dialog=null, notice='', storageProblem=false, reviewFilter='all';
+    const noteStorage='当前浏览器无法保存全部数据；离开页面后，题库或进度可能不会保留。';
+    function read(k) {try {const s=window.localStorage.getItem(k);return s!==null?JSON.parse(s):null;} catch(e){storageProblem=true;return null;}}
+    function write(k,v) {try {if(v===null)window.localStorage.removeItem(k);else window.localStorage.setItem(k,JSON.stringify(v));return true;} catch(e){storageProblem=true;return false;}}
+    function persist(){if(attempt)write(SAVE,attempt);}
+    function activate(list,local){bank=list; lookup=new Map(list.map(q=>[q.id,q])); version=bankVersion(list); imported=local;}
+    const cached=read(BANK), personal=cached===null?null:normalizeBank(cached);
+    if(personal && personal.questions.length && !personal.invalid && !personal.conflicts) activate(personal.questions,true);
+    else {activate(builtin.questions,false); if(personal) notice='本机保存的题库无法读取，可以重新导入。';}
+    const saved=read(SAVE); attempt=restoreAttempt(saved,bank,version);
+    if(saved && !attempt) notice='题库已更新或进度无法恢复，需要重新抽题。';
+    if(!imported && (builtin.invalid || builtin.conflicts)) notice='部分记录缺少可核对的答案，或答案相互冲突，已排除。';
+    function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=String(txt);return n;}
+    function add(parent,...children){for(const child of children) if(child!=null)parent.appendChild(child);return parent;}
+    function announce(t){if(live)live.textContent=t;}
+    function btn(t,cls,fn,disabled=false){const n=el('button',cls,t);n.type='button';n.disabled=disabled;n.addEventListener('click',fn);return n;}
+    const b1=(t,fn,d=false)=>btn(t,'btn btn-primary',fn,d), b2=(t,fn,d=false)=>btn(t,'btn btn-secondary',fn,d);
+    const eyebrow=t=>el('p','eyebrow',t), muted=t=>el('p','muted',t);
+    function head(t,k='h2',cls='section-title'){const n=el(k,cls,t);n.tabIndex=-1;return n;}
+    function focus(n,scroll=false){if(!n)return;try{n.focus({preventScroll:!scroll});}catch(e){n.focus();}}
+    function render(target){const pin=app.contains(document.activeElement) && document.activeElement.dataset?document.activeElement.dataset.key:null;
+      app.replaceChildren(); if(page==='quiz'&&attempt&&!attempt.submitted) quiz(); else if(page==='result'&&attempt&&attempt.submitted) result(); else home();
+      if(storageProblem)add(app,el('p','small-note storage-warning',noteStorage));
+      if(dialog) confirmation();
+      if(target==='main') focus(app.querySelector('[data-heading]'),true);
+      else if(target==='feedback') focus(app.querySelector('.feedback'),false);
+      else if(target==='dialog') focus(app.querySelector('.confirm-panel h2'),true);
+      else if(pin) {const n=Array.from(app.querySelectorAll('[data-key]')).find(x=>x.dataset.key===pin); if(n&&!n.disabled)focus(n,false);}
+    }
+    function setKey(n,k){n.dataset.key=k;return n;}
+    function setMain(n){n.dataset.heading='true';return n;}
+    function navigate(p){dialog=null;page=p;render('main');}
+    function ask(title,message,actionText,onConfirm,cancelText='取消'){dialog={title,message,actionText,onConfirm,cancelText};render('dialog');}
+    function confirmation(){const panel=el('section','card confirm-panel');panel.setAttribute('role','group');panel.setAttribute('aria-labelledby','confirm-title');const h=head(dialog.title);h.id='confirm-title';
+      const d=dialog;add(panel,h,el('p','confirm-copy',d.message),add(el('div','actions'),b2(d.cancelText,()=>{dialog=null;render('main');}),b1(d.actionText,()=>{dialog=null;d.onConfirm();})));
+      // No overlaid backdrop or keyboard trap; the decision temporarily replaces the active view.
+      app.replaceChildren(panel);
+    }
+    function chooseFile(){const f=el('input','');f.type='file';f.accept='.json,application/json';f.hidden=true;app.appendChild(f);f.addEventListener('change',()=>{const file=f.files&&f.files[0];f.remove();if(file)importFile(file);},{once:true});f.addEventListener('cancel',()=>f.remove(),{once:true});f.click();}
+    function tell(t){notice=t;announce(t);render();}
+    function fileError(t){tell(t);}
+    async function importFile(file){try {
+      if(file.size>16*1024*1024) {fileError('文件超过 16 MB，请导入只含题目、选项与答案的 JSON 文件。');return;}
+      const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,'')), parsed=normalizeBank(raw);
+      if(parsed.invalid || parsed.conflicts || !parsed.questions.length){fileError(`未更换题库：${parsed.conflicts?'有 '+parsed.conflicts+' 条记录的题目编号或标准答案相互冲突。':parsed.invalid?'有 '+parsed.invalid+' 条记录格式不完整，或答案与选项不匹配。':'文件没有可用题目。'}`);return;}
+      const apply=()=>{activate(parsed.questions,true);attempt=null;write(BANK,bank);write(SAVE,null);page='home';tell('已导入 '+bank.length+' 道题。'+(parsed.duplicates?'已合并 '+parsed.duplicates+' 条重复记录。':''));};
+      if(attempt || imported) ask('换用这份题库？',`新题库有 ${parsed.questions.length} 道可用题。更换后，上一次练习的成绩和未完成进度都会从本机清除。`,'更换题库',apply,'保留原题库'); else apply();
+    } catch(e){fileError('未更换题库：这个文件不是可读取的 JSON。请检查文件格式后再试。');}}
+    function importHelp(){const details=el('details','import-help'), summary=el('summary','', '题库文件格式');add(details,summary,muted('支持 JSON 数组，也支持含 questions 数组的对象。每题需有 id、type、stem、options 和 answers。type 可用 single、multiple、truefalse；options 中每项含 id 和 text，answers 填正确选项的 id 数组。原题有分值时，可填数字字段 points。'));
+      return details;}
+    function newAttempt(){const go=()=>{attempt=createAttempt(bank,version);if(!attempt)return;notice='';navOpen=false;reviewFilter='all';persist();navigate('quiz');announce('已开始本轮 '+attempt.order.length+' 道题。');};
+      if(attempt) ask('重新抽一份题？',attempt.submitted?'这会用一轮新练习替换本机保存的上次成绩和错题记录。':'当前练习尚未交卷。重新抽题会清除本轮答案与进度。','重新抽题',go,'保留本轮');else go();}
+    function clearImported(){ask('移除导入的题库？','只清除本浏览器导入的题库及对应练习进度；不会修改学校的记录。','确认移除',()=>{write(BANK,null);write(SAVE,null);activate(builtin.questions,false);attempt=null;page='home';tell(builtin.questions.length?'已恢复本站题库。':'已清除本机题库和进度。');});}
+    function home(){page='home';const has=bank.length>0, n=Math.min(bank.length,LIMIT), layout=el('div','home-layout'), left=el('section','card hero-card'+(!has?' empty':'')), side=el('aside','card side-card');
+      add(left,eyebrow('思想政治理论课 · 期末复习'),setMain(head(has?'开始一轮练习':'思政期末练习册','h1','hero-title')));
+      if(!has){add(left,el('p','intro','还没有导入学校的复习题。题库就位后，这里会从你的答题记录中随机组卷，不会用模拟题补数。'),add(el('div','actions'),b1('导入题库 JSON',chooseFile)));}
+      else {const full=n===LIMIT;add(left,el('p','intro',`题库共 ${bank.length} 道。`+(full?'每轮随机排列 200 道原题，每个题号只出现一次。':`目前不足 200 道，本轮将全部 ${n} 道打乱练习。`)));
+        const actions=el('div','actions'); if(attempt){const done=attempt.locked.filter(Boolean).length;add(left,el('p','resume-note',attempt.submitted?`上次练习已交卷 · 共 ${attempt.order.length} 题`:`上次练习已答 ${done} / ${attempt.order.length} 题`));add(actions,b1(attempt.submitted?'查看上次成绩':'继续上次练习',()=>navigate(attempt.submitted?'result':'quiz')),b2('重新抽题',newAttempt));}else add(actions,b1(`开始练习 · ${n} 题`,newAttempt));add(left,actions);}
+      add(side,eyebrow('使用指南'),head('这一轮怎么练'),add(el('ol','feature-list'),el('li','','每轮随机组卷，每个原卷题号只出现一次。'),el('li','','单选、判断点选即判；多选选齐后确认。'),el('li','','交卷可看总分，并复盘错题和漏答。')));
+      add(app,add(layout,left,side));
+      if(notice){const p=el('p','feedback notice',notice);p.setAttribute('role','status');add(app,p);}
+      const manage=el('section','card bank-card');add(manage,eyebrow('题库管理'),head(has?'当前题库':'导入自己的复习题'),muted(has?`${imported?'当前使用本机导入的题库':'当前使用本站整理的题库'}。练习进度只保存在这个浏览器。`:'从自己的记录整理 JSON 后即可开始。导入的文件和答题进度只保存在当前浏览器，不会上传。'));
+      if(has)add(manage,add(el('div','actions'),b2('导入其他题库',chooseFile),imported?b2('移除本机题库',clearImported):null));add(manage,importHelp());add(app,manage);
+    }
+    function letter(q,id){const ix=q.options.findIndex(x=>x.id===id);if(ix<0)return '?';let n=ix+1,s='';while(n){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26);}return s;}
+    function answerText(q,ids){return q.options.filter(o=>ids.includes(o.id)).map(o=>`${letter(q,o.id)}. ${o.text}`).join('；');}
+    function jump(i){if(!attempt || i<0 || i>=attempt.order.length)return;attempt.index=i;persist();render('main');}
+    function submit(){const done=attempt.locked.filter(Boolean).length, rest=attempt.order.length-done;
+      const end=()=>{finish(attempt);persist();reviewFilter='all';navigate('result');announce('已交卷。');};
+      if(rest)ask('还有 '+rest+' 道题未作答',`未答题按 0 分计入总分。${attempt.picks.some((p,i)=>p.length&&!attempt.locked[i])?'尚未确认的多选项也会按未答处理。':''}确定现在交卷吗？`,'确认交卷',end,'继续作答');else end();}
+    function quiz(){const i=attempt.index, n=attempt.order.length, q=lookup.get(attempt.order[i]), picks=attempt.picks[i], locked=attempt.locked[i];
+      const completed=attempt.locked.filter(Boolean).length, isRight=locked&&sameSet(picks,q.answers);
+      const frame=el('div','quiz-layout'),main=el('div','quiz-main'),card=el('section','card question'),side=el('aside','quiz-side');
+      const top=el('div','question-head');add(top,el('span','pill',TYPE[q.type]),el('span','question-index',`第 ${i+1} / ${n} 题`));
+      const title=setMain(head(q.stem,'h1','question-stem'));title.id='active-question';const hint=el('p','option-hint muted',q.type==='multiple'?'可选择多项，选齐后点「确认答案」。':'点选一个答案后立即核对。');hint.id='answer-hint';
+      const options=el('div','options');options.setAttribute('role','group');options.setAttribute('aria-labelledby','active-question');options.setAttribute('aria-describedby','answer-hint');
+      for (const o of q.options){const selected=picks.includes(o.id), right=locked&&q.answers.includes(o.id), wrong=locked&&selected&&!right;
+        const cls='option'+(selected?' selected':'')+(right?' correct':'')+(wrong?' incorrect':'');
+        const b=setKey(btn('',cls,()=>{if(!choose(attempt,i,q,o.id))return;persist();if(q.type==='multiple')render();else{render('feedback');announce(sameSet(attempt.picks[i],q.answers)?'答对了。':'答错了，正确答案：'+answerText(q,q.answers));}},locked), 'choice-'+q.options.indexOf(o));
+        b.setAttribute('aria-pressed',String(selected)); add(b,el('span','option-label',letter(q,o.id)),el('span','option-text',o.text));
+        if(right || wrong || (!locked && selected))add(b,el('span','option-mark',right?'正确答案':wrong?'你的错选':'已选择'));add(options,b);}
+      add(card,top,title,hint,options);
+      if(q.type==='multiple'&&!locked)add(card,add(el('div','actions choice-actions'),setKey(b1('确认答案',()=>{if(confirmMultiple(attempt,i,q)){persist();render('feedback');announce(sameSet(attempt.picks[i],q.answers)?'答对了。':'正确答案：'+answerText(q,q.answers));}},!picks.length),'confirm-multi')));
+      if(locked){const feedback=el('div','feedback '+(isRight?'correct':'incorrect'));feedback.tabIndex=-1;add(feedback,el('strong','feedback-title',isRight?'答对了':'这题答错了'),el('p','feedback-key','正确答案：'+answerText(q,q.answers)));if(!isRight)add(feedback,el('p','feedback-pick','你的答案：'+answerText(q,picks)));add(card,feedback);}
+      const steps=el('div','actions question-actions');add(steps,b2('上一题',()=>jump(i-1),i===0));if(i<n-1)add(steps,b1('下一题',()=>jump(i+1)));else add(steps,b1('交卷并查看成绩',submit));add(card,steps);add(main,card);
+      const progress=el('section','card progress-card'),bar=el('div','progress');bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','已确认的答题进度');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax',String(n));bar.setAttribute('aria-valuenow',String(completed));
+      const fill=el('div','progress-fill');fill.style.width=(100*completed/n)+'%';add(bar,fill);add(progress,eyebrow('本轮练习'),head('答题进度'),el('p','progress-count',`${completed} / ${n} 题已答`),bar,add(el('div','actions'),b2('返回首页',()=>navigate('home')),i<n-1?b2('交卷',submit):null));
+      const nav=el('details','card nav-card');nav.open=navOpen;nav.addEventListener('toggle',()=>{if(nav.isConnected)navOpen=nav.open;});const ns=el('summary','section-title','题号导航'),grid=el('div','navigator');
+      for(let j=0;j<n;j++){const a=lookup.get(attempt.order[j]);const answered=attempt.locked[j], missed=answered&&!sameSet(attempt.picks[j],a.answers), partial=!answered&&attempt.picks[j].length;
+        const label=answered?(missed?'答错':'答对'):partial?'待确认':'未答';const b=btn(String(j+1),'nav-cell'+(answered?' answered':'')+(missed?' wrong':'')+(partial?' pending':'')+(j===i?' current':''),()=>jump(j));b.setAttribute('aria-label',`第 ${j+1} 题，${label}`);b.title=label;if(j===i)b.setAttribute('aria-current','step');add(grid,b);}
+      add(nav,ns,el('p','small-note','可跳题。已确认的答案不能修改。'),grid);add(side,progress,nav);add(app,add(frame,main,side));
+    }
+    function metric(n,t){return add(el('div','metric'),el('strong','metric-value',n),el('span','metric-label',t));}
+    function result(){const s=score(attempt,lookup), summary=el('section','card result-card');add(summary,eyebrow('本轮练习 · 已交卷'),setMain(head('练习成绩','h1','result-title')));
+      if(s.points)add(summary,el('p','score-line',`${s.points.earned} / ${s.points.max} 分`),muted(`按原题分值计分。共答对 ${s.correct} / ${s.count} 题，正确率 ${s.percentage}%。`));
+      else add(summary,el('p','score-line',`${s.correct} / ${s.count} 分`),muted(`每题 1 分，未答不计分。百分制 ${s.percentage} 分（正确率 ${s.percentage}%）。`));
+      add(summary,add(el('div','metrics'),metric(s.correct,'答对'),metric(s.wrong,'答错'),metric(s.skipped,'未答')),
+        add(el('div','actions'),b1('再练一轮',newAttempt),b2('返回首页',()=>navigate('home'))));add(app,summary);
+      const review=el('section','card review-card');add(review,eyebrow('交卷复盘'),head('错题与未答'),muted('核对本轮答错或跳过的题目。'));
+      const totals={all:s.wrong+s.skipped,wrong:s.wrong,skipped:s.skipped},filters=el('div','actions review-filters');
+      if(totals.all){for(const [mode,name] of [['all','全部'],['wrong','答错'],['skipped','未答']]){const b=setKey(b2(`${name} ${totals[mode]}`,()=>{reviewFilter=mode;render();}),'filter-'+mode);b.classList.toggle('selected',mode===reviewFilter);b.setAttribute('aria-pressed',String(mode===reviewFilter));add(filters,b);}add(review,filters);}
+      let shown=0;
+      s.details.forEach((status,i)=>{if(status==='correct' || (reviewFilter!=='all' && reviewFilter!==status))return;
+        const q=lookup.get(attempt.order[i]), item=el('article','review-item');add(item,el('p','review-meta',`第 ${i+1} 题 · ${TYPE[q.type]} · ${status==='wrong'?'答错':'未答'}`),el('h3','review-stem',q.stem),el('p','review-answer','正确答案：'+answerText(q,q.answers)),el('p','muted review-pick',status==='skipped'?'你的答案：未作答':'你的答案：'+answerText(q,attempt.picks[i])));add(review,item);shown++;});
+      if(!shown)add(review,muted(!totals.all?'这轮全部答对，没有错题或漏答。':'这一类没有题目。'));add(app,review);
+    }
+    render();
+  }
+})();
+
+</script>
+</body>
+</html>
