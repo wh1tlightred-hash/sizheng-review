@@ -461,8 +461,10 @@ window.QUESTION_BANK = [{"id":"q001","type":"multiple","stem":"爱国主义与�
   }
   function createAttempt(bank, version=bankVersion(bank), rng=Math.random) {
     if (!bank.length) return null;
-    const order = shuffle(bank,rng).slice(0,LIMIT).map(q=>q.id);
-    return {schema:1,version,order,index:0,picks:order.map(()=>[]),locked:order.map(()=>false),submitted:false};
+    const questions = shuffle(bank,rng).slice(0,LIMIT);
+    const order = questions.map(q=>q.id);
+    const optionOrders = questions.map(q=>shuffle(q.options,rng).map(o=>o.id));
+    return {schema:1,version,order,optionOrders,index:0,picks:order.map(()=>[]),locked:order.map(()=>false),submitted:false};
   }
   function goodPick(q,ids,draft=false) {
     if (!Array.isArray(ids) || ids.some(id=>!q.options.some(o=>o.id===id)) || new Set(ids).size!==ids.length) return false;
@@ -476,7 +478,12 @@ window.QUESTION_BANK = [{"id":"q001","type":"multiple","stem":"爱国主义与�
       const q=lookup.get(state.order[i]), locked=state.locked[i];
       if (!q || typeof locked!=='boolean' || !goodPick(q,state.picks[i],!locked) || (!locked && q.type!=='multiple' && state.picks[i].length) || (state.submitted && !locked && state.picks[i].length)) return null;
     }
-    return {schema:1,version,order:state.order.slice(),index:state.index,picks:state.picks.map(x=>x.slice()),locked:state.locked.slice(),submitted:state.submitted};
+    // Older saves used bank order. Keep their displayed letters unchanged.
+    const optionOrders = state.order.map((id,i)=>{
+      const q=lookup.get(id), ids=state.optionOrders?.[i];
+      return Array.isArray(ids) && ids.length===q.options.length && sameSet(ids,q.options.map(o=>o.id)) ? ids.slice() : q.options.map(o=>o.id);
+    });
+    return {schema:1,version,optionOrders,order:state.order.slice(),index:state.index,picks:state.picks.map(x=>x.slice()),locked:state.locked.slice(),submitted:state.submitted};
   }
   function choose(a,i,q,id) {
     if (!a || a.submitted || a.order[i]!==q.id || a.locked[i] || !q.options.some(o=>o.id===id)) return false;
@@ -572,11 +579,16 @@ window.QUESTION_BANK = [{"id":"q001","type":"multiple","stem":"爱国主义与�
       if(!has){add(left,el('p','intro','还没有导入学校的复习题。题库就位后，这里会从你的答题记录中随机组卷，不会用模拟题补数。'),add(el('div','actions'),b1('导入题库 JSON',chooseFile)));}
       else {const full=n===LIMIT;add(left,el('p','intro',`题库共 ${bank.length} 道。`+(full?'每轮随机排列 200 道原题，每个题号只出现一次。':`目前不足 200 道，本轮将全部 ${n} 道打乱练习。`)));
         const actions=el('div','actions'); if(attempt){const done=attempt.locked.filter(Boolean).length;add(left,el('p','resume-note',attempt.submitted?`上次练习已交卷 · 共 ${attempt.order.length} 题`:`上次练习已答 ${done} / ${attempt.order.length} 题`));add(actions,b1(attempt.submitted?'查看上次成绩':'继续上次练习',()=>navigate(attempt.submitted?'result':'quiz')),b2('重新抽题',newAttempt));}else add(actions,b1(`开始练习 · ${n} 题`,newAttempt));add(left,actions);}
-      add(side,eyebrow('使用指南'),head('这一轮怎么练'),add(el('ol','feature-list'),el('li','','每轮随机组卷，每个原卷题号只出现一次。'),el('li','','单选、判断点选即判；多选选齐后确认。'),el('li','','交卷可看总分，并复盘错题和漏答。')));
+      add(side,eyebrow('使用指南'),head('这一轮怎么练'),add(el('ol','feature-list'),el('li','','每轮随机排列题目和选项，同一轮内选项顺序不变。'),el('li','','单选、判断点选即判；多选选齐后确认。'),el('li','','交卷可看总分，并复盘错题和漏答。')));
       add(app,add(layout,left,side));
       if(notice){const p=el('p','feedback notice',notice);p.setAttribute('role','status');add(app,p);}
       const manage=el('section','card bank-card');add(manage,eyebrow('题库管理'),head(has?'当前题库':'导入自己的复习题'),muted(has?`${imported?'当前使用本机导入的题库':'当前使用本站整理的题库'}。练习进度只保存在这个浏览器。`:'从自己的记录整理 JSON 后即可开始。导入的文件和答题进度只保存在当前浏览器，不会上传。'));
       if(has)add(manage,add(el('div','actions'),b2('导入其他题库',chooseFile),imported?b2('移除本机题库',clearImported):null));add(manage,importHelp());add(app,manage);
+    }
+    function displayedQuestion(i){
+      const q=lookup.get(attempt.order[i]);
+      const byId=new Map(q.options.map(o=>[o.id,o]));
+      return {...q,options:attempt.optionOrders[i].map(id=>byId.get(id))};
     }
     function letter(q,id){const ix=q.options.findIndex(x=>x.id===id);if(ix<0)return '?';let n=ix+1,s='';while(n){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26);}return s;}
     function answerText(q,ids){return q.options.filter(o=>ids.includes(o.id)).map(o=>`${letter(q,o.id)}. ${o.text}`).join('；');}
@@ -584,7 +596,7 @@ window.QUESTION_BANK = [{"id":"q001","type":"multiple","stem":"爱国主义与�
     function submit(){const done=attempt.locked.filter(Boolean).length, rest=attempt.order.length-done;
       const end=()=>{finish(attempt);persist();reviewFilter='all';navigate('result');announce('已交卷。');};
       if(rest)ask('还有 '+rest+' 道题未作答',`未答题按 0 分计入总分。${attempt.picks.some((p,i)=>p.length&&!attempt.locked[i])?'尚未确认的多选项也会按未答处理。':''}确定现在交卷吗？`,'确认交卷',end,'继续作答');else end();}
-    function quiz(){const i=attempt.index, n=attempt.order.length, q=lookup.get(attempt.order[i]), picks=attempt.picks[i], locked=attempt.locked[i];
+    function quiz(){const i=attempt.index, n=attempt.order.length, q=displayedQuestion(i), picks=attempt.picks[i], locked=attempt.locked[i];
       const completed=attempt.locked.filter(Boolean).length, isRight=locked&&sameSet(picks,q.answers);
       const frame=el('div','quiz-layout'),main=el('div','quiz-main'),card=el('section','card question'),side=el('aside','quiz-side');
       const top=el('div','question-head');add(top,el('span','pill',TYPE[q.type]),el('span','question-index',`第 ${i+1} / ${n} 题`));
@@ -617,7 +629,7 @@ window.QUESTION_BANK = [{"id":"q001","type":"multiple","stem":"爱国主义与�
       if(totals.all){for(const [mode,name] of [['all','全部'],['wrong','答错'],['skipped','未答']]){const b=setKey(b2(`${name} ${totals[mode]}`,()=>{reviewFilter=mode;render();}),'filter-'+mode);b.classList.toggle('selected',mode===reviewFilter);b.setAttribute('aria-pressed',String(mode===reviewFilter));add(filters,b);}add(review,filters);}
       let shown=0;
       s.details.forEach((status,i)=>{if(status==='correct' || (reviewFilter!=='all' && reviewFilter!==status))return;
-        const q=lookup.get(attempt.order[i]), item=el('article','review-item');add(item,el('p','review-meta',`第 ${i+1} 题 · ${TYPE[q.type]} · ${status==='wrong'?'答错':'未答'}`),el('h3','review-stem',q.stem),el('p','review-answer','正确答案：'+answerText(q,q.answers)),el('p','muted review-pick',status==='skipped'?'你的答案：未作答':'你的答案：'+answerText(q,attempt.picks[i])));add(review,item);shown++;});
+        const q=displayedQuestion(i), item=el('article','review-item');add(item,el('p','review-meta',`第 ${i+1} 题 · ${TYPE[q.type]} · ${status==='wrong'?'答错':'未答'}`),el('h3','review-stem',q.stem),el('p','review-answer','正确答案：'+answerText(q,q.answers)),el('p','muted review-pick',status==='skipped'?'你的答案：未作答':'你的答案：'+answerText(q,attempt.picks[i])));add(review,item);shown++;});
       if(!shown)add(review,muted(!totals.all?'这轮全部答对，没有错题或漏答。':'这一类没有题目。'));add(app,review);
     }
     render();
